@@ -5,7 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo title=false %}
-  <title>{% if page.title and page.url != '/' %}{{ page.title }} | {% endif %}{{ p.name | default: site.title }}</title>
+  {% include jsonld.html %}
+  <link rel="icon" href="{{ '/assets/img/luan.jpg' | relative_url }}">
+  <title>{% if page.title and page.url != '/' %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }} – NLP Researcher, Lac Hong University{% endif %}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">

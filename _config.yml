@@ -1,10 +1,20 @@
 # ===== Cấu hình site =====
 # Phần lớn nội dung được sửa qua trang /admin (lưu trong thư mục _data).
-title: "Luan Pham"
-description: "Academic homepage"
+title: "Minh-Luan Pham (Phạm Minh Luân)"
+description: "Minh-Luan Pham (Phạm Minh Luân) – NLP researcher at Lac Hong University working on Vietnamese natural language processing: sentiment analysis, aspect-based sentiment analysis, sarcasm detection, RAG and knowledge graphs."
+author: Minh-Luan Pham
+image: /assets/img/luan.jpg
+social:
+  name: Minh-Luan Pham
+  links:
+    - https://github.com/minhluanpham1309
+# Dán mã xác minh Google Search Console vào đây (chỉ phần content="..."):
+webmaster_verifications:
+  google: ""
 url: "https://luan-homepage.vercel.app"
 baseurl: ""                          # để trống với repo USERNAME.github.io
 lang: en
+locale: en_US
 
 markdown: kramdown
 kramdown:
