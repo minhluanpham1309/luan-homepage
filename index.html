@@ -10,7 +10,7 @@ title: About
   <canvas id="hero-net" aria-hidden="true"></canvas>
   <div class="container hero-inner">
     <div class="hero-text reveal">
-      <p class="hello"><span class="wave">👋</span> Hello, I'm</p>
+      <p class="hello">&gt; hello_world: I'm</p>
       <h1 class="hero-name"><span class="grad-text">{{ p.name }}</span></h1>
       <p class="hero-role">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} <span class="at">@</span> {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}</p>
       {% if p.interests.size > 0 %}
