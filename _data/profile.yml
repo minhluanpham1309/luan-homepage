@@ -1,25 +1,32 @@
-name: Luân
-highlight_name: Y. Name          # tên viết tắt sẽ được in đậm trong danh sách tác giả
-position: PhD Student
-affiliation: Department of Computer Science, University Name
-affiliation_url: https://example.edu
-email: you@example.com
-location: Ho Chi Minh City, Vietnam
+name: Luan Pham
+highlight_name: Luan Pham
+position: Researcher in Natural Language Processing
+affiliation: ""
+affiliation_url: ""
+email: ""
+location: Vietnam
 photo: /assets/img/profile.svg
 cv_pdf: ""
 bio: |
-  I am a researcher working on **natural language processing** and **machine learning**.
-  This paragraph is a short biography. Edit it from the admin page.
+  I work on **natural language processing for Vietnamese and other low-resource languages**.
+  My research covers sentiment and aspect-based sentiment analysis, multimodal sarcasm detection,
+  and retrieval-augmented question answering with knowledge graphs.
 
-  Feel free to reach out for collaborations.
+  A recurring theme in my work is careful evaluation: building human-verified datasets,
+  measuring annotation quality, and checking whether reported gains hold up under
+  controlled comparisons and proper statistical tests.
+
+  I am open to collaborations on Vietnamese NLP resources and evaluation.
 interests:
-  - Natural Language Processing
-  - Machine Learning
-  - Vietnamese Language Technology
+  - Vietnamese NLP
+  - Sentiment Analysis & ABSA
+  - Multimodal Sarcasm Detection
+  - Retrieval-Augmented Generation & Knowledge Graphs
+  - Dataset Construction & Annotation Quality
 links:
   google_scholar: ""
   orcid: ""
-  github: ""
+  github: https://github.com/minhluanpham1309
   linkedin: ""
   researchgate: ""
   twitter: ""

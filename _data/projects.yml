@@ -1,16 +1,48 @@
 projects:
-  - title: Example Research Project
-    period: 2025 – present
-    role: Principal investigator
+  - title: ViSportSent – Vietnamese sports-comment sentiment
+    period: ""
+    role: ""
+    funding: ""
+    image: ""
+    url: https://github.com/minhluanpham1309/ViSportSent
+    summary: |
+      A sentiment dataset of Vietnamese football fan comments collected from YouTube.
+      The pipeline filters football-related comments, labels them with LLM assistance
+      (Gemini, GPT) followed by human checking, reports inter-annotator agreement (Cohen's κ),
+      and compares models with McNemar's test.
+  - title: Under-annotation in multilingual aspect classification
+    period: ""
+    role: ""
+    funding: ""
+    image: ""
+    url: https://github.com/minhluanpham1309/under-annotation-absa
+    summary: |
+      A diagnosis of why multilingual transformers lose recall on Vietnamese hotel reviews:
+      a human-verified target set shows the main cause is missing labels in training data,
+      not domain shift.
+  - title: RAG with knowledge graphs for Vietnamese history and tourism QA
+    period: ""
+    role: ""
     funding: ""
     image: ""
     url: ""
     summary: |
-      Short description of the research project, its goals and main results.
-  - title: Another Project
-    period: 2023 – 2025
-    role: Member
-    funding: Example Funding Agency
+      Question answering over Vietnamese history and tourism documents that combines vector
+      retrieval with knowledge-graph evidence selection, evaluated with RAGAS metrics under a
+      controlled amount of context given to the generator.
+  - title: Multimodal sarcasm detection for Vietnamese
+    period: ""
+    role: ""
+    funding: ""
     image: ""
     url: ""
-    summary: Another short description.
+    summary: |
+      Resources and models for detecting sarcasm in Vietnamese social-media posts that combine
+      text and images, with attention to label noise and evaluation bias.
+  - title: MU Sentiment Analyzer (demo)
+    period: ""
+    role: ""
+    funding: ""
+    image: ""
+    url: https://github.com/minhluanpham1309/SentimentAnalyzerCommentMU
+    summary: A web demo that classifies the sentiment of Vietnamese Manchester United fan comments.

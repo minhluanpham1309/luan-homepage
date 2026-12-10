@@ -1,24 +1,11 @@
-education:
-  - degree: Ph.D. in Computer Science
-    institution: University Name
-    period: 2024 – present
-    details: "Advisor: Prof. Someone"
-  - degree: M.Sc. in Computer Science
-    institution: University Name
-    period: 2021 – 2023
-    details: ""
-experience:
-  - title: Research Assistant
-    organization: Example Lab
-    period: 2022 – present
-    details: Working on NLP for low-resource languages.
-awards:
-  - year: "2025"
-    title: Best Paper Award, Example Conference
-service:
-  - text: "Reviewer: Example Conference 2025, Example Journal"
+education: []
+experience: []
+awards: []
+service: []
 skills:
   - category: Programming
-    items: Python, PyTorch, LaTeX
+    items: Python, PyTorch, Hugging Face Transformers, LaTeX
+  - category: Research methods
+    items: Dataset construction, LLM-assisted annotation, inter-annotator agreement, statistical significance testing
   - category: Languages
-    items: Vietnamese (native), English (fluent)
+    items: Vietnamese (native), English

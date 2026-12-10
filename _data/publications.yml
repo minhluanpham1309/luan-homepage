@@ -1,34 +1,20 @@
 publications:
-  - title: An Example Journal Paper on Vietnamese Sentiment Analysis
-    authors: Y. Name, A. Coauthor, B. Advisor
-    venue: Journal of Example Research
-    venue_short: JER
+  - title: "Under-Annotation, Not Domain Shift: A Human-Verified Diagnosis of Multilingual Transformer Models for Multi-Label Aspect Classification of Hospitality Reviews"
+    authors: Phuoc Tran, Luan Pham, Ha Huynh, Thom Nguyen
+    venue: Manuscript under review
+    venue_short: Under review
     year: 2026
-    type: journal
+    type: preprint
     selected: true
     pdf: ""
-    doi: 10.0000/example.2026.001
-    code: ""
+    doi: ""
+    code: https://github.com/minhluanpham1309/under-annotation-absa
     url: ""
     abstract: |
-      This is a placeholder abstract. Replace it with the real abstract from the admin page.
-    bibtex: |
-      @article{name2026example,
-        title={An Example Journal Paper on Vietnamese Sentiment Analysis},
-        author={Name, Y. and Coauthor, A. and Advisor, B.},
-        journal={Journal of Example Research},
-        year={2026}
-      }
-  - title: A Benchmark Dataset for Something Interesting
-    authors: A. Coauthor, Y. Name
-    venue: Proceedings of the Example Conference
-    venue_short: EXCONF
-    year: 2025
-    type: conference
-    selected: false
-    pdf: ""
-    doi: ""
-    code: https://github.com/
-    url: ""
-    abstract: ""
+      mBERT, XLM-R and the mT5-small encoder are fine-tuned for nine-aspect multi-label
+      classification of hotel and restaurant review sentences in English, Vietnamese, Chinese
+      and Japanese, and evaluated on a human-verified Vietnamese hotel-review set and three
+      SemEval test sets. The models keep precision on the target set but lose recall, and most
+      label errors are omissions, which points to under-annotation of the training data rather
+      than domain shift. Re-tuning decision thresholds on target data recovers 4–6 micro-F1 points.
     bibtex: ""

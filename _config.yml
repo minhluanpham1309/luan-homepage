@@ -1,6 +1,6 @@
 # ===== Cấu hình site =====
 # Phần lớn nội dung được sửa qua trang /admin (lưu trong thư mục _data).
-title: "Luân"
+title: "Luan Pham"
 description: "Academic homepage"
 url: "https://luan-homepage.vercel.app"
 baseurl: ""                          # để trống với repo USERNAME.github.io
