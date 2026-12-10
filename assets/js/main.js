@@ -83,8 +83,8 @@ function copyBib(btn) {
   var ctx = c.getContext('2d'), pts = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), mouse = { x: -999, y: -999 };
   function size() {
     W = c.offsetWidth; H = c.offsetHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.min(42, Math.floor(W * H / 22000));
-    pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, w: words[i % words.length], s: 11 + Math.random() * 5, a: .25 + Math.random() * .35 });
+    var n = Math.min(16, Math.floor(W * H / 50000));
+    pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .15, vy: (Math.random() - .5) * .15, w: words[Math.floor(Math.random() * words.length)], s: 11 + Math.random() * 2, a: .1 + Math.random() * .12 });
   }
   function dark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function draw() {
@@ -95,12 +95,12 @@ function copyBib(btn) {
       if (p.x < -40 || p.x > W + 40) p.vx *= -1; if (p.y < -20 || p.y > H + 20) p.vy *= -1;
       for (var j = i + 1; j < pts.length; j++) {
         var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-        if (d < 26000) { ctx.strokeStyle = 'rgba(' + base + ',' + (.14 * (1 - d / 26000)) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        if (d < 26000) { ctx.strokeStyle = 'rgba(' + base + ',' + (.06 * (1 - d / 26000)) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
       }
       var md = (p.x - mouse.x) * (p.x - mouse.x) + (p.y - mouse.y) * (p.y - mouse.y), near = md < 30000;
       if (near) { ctx.strokeStyle = 'rgba(20,184,166,' + .4 * (1 - md / 30000) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
       ctx.font = '500 ' + p.s + 'px "JetBrains Mono", monospace';
-      ctx.fillStyle = near ? 'rgba(94,234,212,.95)' : 'rgba(' + base + ',' + p.a + ')';
+      ctx.fillStyle = near ? 'rgba(94,234,212,.6)' : 'rgba(' + base + ',' + p.a + ')';
       ctx.fillText(p.w, p.x, p.y);
     }
     requestAnimationFrame(draw);

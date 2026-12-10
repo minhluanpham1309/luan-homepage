@@ -323,3 +323,6 @@ pre code { background: none; padding: 0; border: 0; }
 @media (max-width: 480px) { .nlp-body { padding: 14px 12px 10px; } .out-row { grid-template-columns: 76px 80px 1fr 36px; gap: 6px; } .nlp-card { font-size: .78rem; } .nlp-title { font-size: .76rem; } }
 @media (max-width: 860px) { .hero-inner { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .nlp-task { display: none; } }
+
+#hero-net { opacity: .7; -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 45%, #000 70%); mask-image: linear-gradient(90deg, transparent 0%, transparent 45%, #000 70%); }
+@media (max-width: 860px) { #hero-net { opacity: .35; } }
