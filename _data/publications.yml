@@ -1,6 +1,6 @@
 publications:
   - title: "ViSportSent: A Single-Club Vietnamese Football Sentiment Dataset With Hybrid LLM–Human Annotation and Transformer Benchmarks"
-    authors: Luan Pham, Phuoc Tran, Minh Phuc Nguyen
+    authors: Minh-Luan Pham, Phuc Nguyen, Phuoc Tran
     venue: IEEE Access
     venue_short: IEEE Access
     year: 2026
@@ -8,13 +8,13 @@ publications:
     selected: true
     pdf: ""
     doi: ""
-    code: https://github.com/minhluanpham1309/ViSportSent
+    code: "https://github.com/minhluanpham1309/ViSportSent"
     url: ""
     abstract: ""
     bibtex: ""
   - title: "VI-MSASar: A Trustworthy Vietnamese Benchmark for Aspect-Based Sentiment Analysis and Sarcasm Detection in Tourism and Restaurant Reviews"
-    authors: Luan Pham, Ha Huynh, Phuoc Tran
-    venue: EAI International Conference on Artificial Intelligence and Computing (AICON 2026), Springer LNICST
+    authors: Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
+    venue: EAI International Conference on Artificial Intelligence and Computing (AICON 2026)
     venue_short: AICON 2026
     year: 2026
     type: conference
@@ -25,8 +25,27 @@ publications:
     url: ""
     abstract: ""
     bibtex: ""
-  - title: "Developing an Automatic Question Answering System for Primary-Level Informatics Using Transformer Models"
-    authors: Thom Nguyen, Luan Pham, Ha Huynh, Phuong Tran, Phuoc Tran
+  - title: "Transformer-Based Multi-Label Classification of User Feedback: Diagnosing Under-Annotation and Domain Shift in Multilingual Hospitality Reviews"
+    authors: Phuoc Tran, Minh-Luan Pham, Ha Huynh, Thom Nguyen
+    venue: Intelligent Automation & Soft Computing (Tech Science Press)
+    venue_short: IASC
+    year: 2026
+    type: journal
+    selected: true
+    pdf: ""
+    doi: ""
+    code: "https://github.com/minhluanpham1309/under-annotation-absa"
+    url: ""
+    abstract: |
+      mBERT, XLM-R and the mT5-small encoder are fine-tuned for nine-aspect multi-label
+      classification of hotel and restaurant review sentences in English, Vietnamese, Chinese
+      and Japanese, and evaluated on a human-verified Vietnamese hotel-review set and three
+      SemEval test sets. The models keep precision on the target set but lose recall, and most
+      label errors are omissions, which points to under-annotation of the training data rather
+      than domain shift. Re-tuning decision thresholds on target data recovers 4–6 micro-F1 points.
+    bibtex: ""
+  - title: "Developing an Automatic Question Answering System for Primary-Level Informatics Based on Transformer Models"
+    authors: Thom Nguyen, Minh-Luan Pham, Vy-Ha T. Huynh, Phuong Tran, Phuoc Tran
     venue: FAIR 2026
     venue_short: FAIR 2026
     year: 2026
@@ -38,22 +57,16 @@ publications:
     url: ""
     abstract: ""
     bibtex: ""
-  - title: "Under-Annotation, Not Domain Shift: A Human-Verified Diagnosis of Multilingual Transformer Models for Multi-Label Aspect Classification of Hospitality Reviews"
-    authors: Phuoc Tran, Luan Pham, Ha Huynh, Thom Nguyen
-    venue: Manuscript under review
-    venue_short: Under review
+  - title: "Empirical Evaluation of Spatial–Semantic Knowledge Graph Relations for Point-of-Interest Recommendation"
+    authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
+    venue: IAENG International Journal of Computer Science
+    venue_short: IAENG IJCS
     year: 2026
-    type: preprint
+    type: journal
     selected: false
     pdf: ""
     doi: ""
-    code: https://github.com/minhluanpham1309/under-annotation-absa
+    code: ""
     url: ""
-    abstract: |
-      mBERT, XLM-R and the mT5-small encoder are fine-tuned for nine-aspect multi-label
-      classification of hotel and restaurant review sentences in English, Vietnamese, Chinese
-      and Japanese, and evaluated on a human-verified Vietnamese hotel-review set and three
-      SemEval test sets. The models keep precision on the target set but lose recall, and most
-      label errors are omissions, which points to under-annotation of the training data rather
-      than domain shift. Re-tuning decision thresholds on target data recovers 4–6 micro-F1 points.
+    abstract: ""
     bibtex: ""
