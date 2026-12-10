@@ -1,91 +1,161 @@
 publications:
-  - title: "ViSportSent: A Single-Club Vietnamese Football Sentiment Dataset With Hybrid LLM–Human Annotation and Transformer Benchmarks"
-    authors: Minh-Luan Pham, Phuc Nguyen, Phuoc Tran
-    venue: IEEE Access
-    venue_short: IEEE Access
-    year: 2026
-    type: journal
-    status: "Accepted"
-    selected: true
-    pdf: ""
-    doi: ""
-    code: "https://github.com/minhluanpham1309/ViSportSent"
-    url: ""
-    abstract: ""
-    bibtex: ""
-  - title: "VI-MSASar: A Trustworthy Vietnamese Benchmark for Aspect-Based Sentiment Analysis and Sarcasm Detection in Tourism and Restaurant Reviews"
-    authors: Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
-    venue: EAI International Conference on Artificial Intelligence and Computing (AICON 2026)
-    venue_short: AICON 2026
-    year: 2026
-    type: conference
-    status: "Accepted"
-    selected: true
-    pdf: ""
-    doi: ""
-    code: ""
-    url: ""
-    abstract: ""
-    bibtex: ""
-  - title: "Transformer-Based Multi-Label Classification of User Feedback: Diagnosing Under-Annotation and Domain Shift in Multilingual Hospitality Reviews"
-    authors: Phuoc Tran, Minh-Luan Pham, Ha Huynh, Thom Nguyen
-    venue: Intelligent Automation & Soft Computing (Tech Science Press)
-    venue_short: IASC
-    year: 2026
-    type: journal
-    status: "Under review"
-    selected: true
-    pdf: ""
-    doi: ""
-    code: "https://github.com/minhluanpham1309/under-annotation-absa"
-    url: ""
-    abstract: |
-      mBERT, XLM-R and the mT5-small encoder are fine-tuned for nine-aspect multi-label
-      classification of hotel and restaurant review sentences in English, Vietnamese, Chinese
-      and Japanese, and evaluated on a human-verified Vietnamese hotel-review set and three
-      SemEval test sets. The models keep precision on the target set but lose recall, and most
-      label errors are omissions, which points to under-annotation of the training data rather
-      than domain shift. Re-tuning decision thresholds on target data recovers 4–6 micro-F1 points.
-    bibtex: ""
-  - title: "Developing an Automatic Question Answering System for Primary-Level Informatics Based on Transformer Models"
-    authors: Thom Nguyen, Minh-Luan Pham, Vy-Ha T. Huynh, Phuong Tran, Phuoc Tran
-    venue: FAIR 2026
-    venue_short: FAIR 2026
-    year: 2026
-    type: conference
-    status: "Accepted"
-    selected: false
-    pdf: ""
-    doi: ""
-    code: ""
-    url: ""
-    abstract: ""
-    bibtex: ""
-  - title: "Cross-Dataset Evaluation of Collaborative Filtering and Graph-Based Models for POI Recommendation"
-    authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
-    venue: International Journal of Innovative Computing, Information and Control (IJICIC)
-    venue_short: IJICIC
-    year: 2026
-    type: journal
-    status: "Accepted"
-    selected: false
-    pdf: ""
-    doi: ""
-    code: ""
-    url: ""
-    abstract: ""
-    bibtex: ""
-  - title: "Empirical Evaluation of Spatial–Semantic Knowledge Graph Relations for Point-of-Interest Recommendation"
-    authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
-    venue: IAENG International Journal of Computer Science
-    venue_short: IAENG IJCS
-    year: 2026
-    type: journal
-    status: "Under review (Round 2)"
-    selected: false
-    pdf: ""
-    doi: ""
-    code: ""
-    url: ""
-    abstract: ""
-    bibtex: ""
+- title: 'ViSportSent: A Single-Club Vietnamese Football Sentiment Dataset With Hybrid LLM–Human Annotation and Transformer Benchmarks'
+  authors: Minh-Luan Pham, Phuc Nguyen, Phuoc Tran
+  venue: IEEE Access
+  venue_short: IEEE Access
+  year: 2026
+  type: journal
+  status: Accepted
+  selected: true
+  pdf: ''
+  doi: ''
+  code: https://github.com/minhluanpham1309/ViSportSent
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: 'VI-MSASar: A Trustworthy Vietnamese Benchmark for Aspect-Based Sentiment Analysis and Sarcasm Detection in Tourism and Restaurant Reviews'
+  authors: Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
+  venue: EAI International Conference on Artificial Intelligence and Computing (AICON 2026)
+  venue_short: AICON 2026
+  year: 2026
+  type: conference
+  status: Accepted
+  selected: true
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: 'Transformer-Based Multi-Label Classification of User Feedback: Diagnosing Under-Annotation and Domain Shift in Multilingual Hospitality Reviews'
+  authors: Phuoc Tran, Minh-Luan Pham, Ha Huynh, Thom Nguyen
+  venue: Intelligent Automation & Soft Computing (Tech Science Press)
+  venue_short: IASC
+  year: 2026
+  type: journal
+  status: Under review
+  selected: true
+  pdf: ''
+  doi: ''
+  code: https://github.com/minhluanpham1309/under-annotation-absa
+  url: ''
+  abstract: |
+    mBERT, XLM-R and the mT5-small encoder are fine-tuned for nine-aspect multi-label
+    classification of hotel and restaurant review sentences in English, Vietnamese, Chinese
+    and Japanese, and evaluated on a human-verified Vietnamese hotel-review set and three
+    SemEval test sets. The models keep precision on the target set but lose recall, and most
+    label errors are omissions, which points to under-annotation of the training data rather
+    than domain shift. Re-tuning decision thresholds on target data recovers 4–6 micro-F1 points.
+  bibtex: ''
+- title: Developing an Automatic Question Answering System for Primary-Level Informatics Based on Transformer Models
+  authors: Thom Nguyen, Minh-Luan Pham, Vy-Ha T. Huynh, Phuong Tran, Phuoc Tran
+  venue: FAIR 2026
+  venue_short: FAIR 2026
+  year: 2026
+  type: conference
+  status: Accepted
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: Cross-Dataset Evaluation of Collaborative Filtering and Graph-Based Models for POI Recommendation
+  authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
+  venue: International Journal of Innovative Computing, Information and Control (IJICIC)
+  venue_short: IJICIC
+  year: 2026
+  type: journal
+  status: Accepted
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: Empirical Evaluation of Spatial–Semantic Knowledge Graph Relations for Point-of-Interest Recommendation
+  authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
+  venue: IAENG International Journal of Computer Science
+  venue_short: IAENG IJCS
+  year: 2026
+  type: journal
+  status: Under review (Round 2)
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: The Role of Retrieved Context in Vietnamese Question Answering for Tourism and Cultural Heritage
+  authors: Yen-Trinh H. Pham, Vy-Ha T. Huynh, Minh-Luan Pham, Phuoc Tran
+  venue: IAENG International Journal of Computer Science
+  venue_short: IAENG IJCS
+  year: 2026
+  type: journal
+  status: Submitted
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: Automatic Question Answering System about Vietnam History and Tourism
+  authors: Hoa An Nguyen, Vinh Hung Nguyen, Vy-Ha T. Huynh, Minh-Luan Pham, Phuoc Tran
+  venue: ACM Transactions on Asian and Low-Resource Language Information Processing (TALLIP)
+  venue_short: TALLIP
+  year: 2026
+  type: journal
+  status: Under review (Round 3)
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: 'Auditing Labels in LLM-Annotated Benchmarks: Label Noise and Design-Based Correction in Multilingual Sentiment Analysis'
+  authors: Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
+  venue: PLOS ONE
+  venue_short: PLOS ONE
+  year: 2026
+  type: journal
+  status: Submitted (with editor)
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: Multi-Label ICD-10 Classification from Vietnamese Clinical Text Using Machine Learning and Semantic Representations
+  authors: Duy Nguyen, Vuong Tran, Vy-Ha T. Huynh, Minh-Luan Pham, Phuoc Tran
+  venue: Journal of Computer Science
+  venue_short: J. Comput. Sci.
+  year: 2026
+  type: journal
+  status: Under review (Round 2)
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
+- title: 'ViDimABSA: A Vietnamese Dataset and Benchmark for Dimensional Aspect-Based Sentiment Analysis'
+  authors: Khoi Tran, Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
+  venue: IEEE journal
+  venue_short: IEEE
+  year: 2026
+  type: journal
+  status: Under review (Round 1)
+  selected: false
+  pdf: ''
+  doi: ''
+  code: ''
+  url: ''
+  abstract: ''
+  bibtex: ''
