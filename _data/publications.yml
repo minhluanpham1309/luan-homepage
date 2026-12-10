@@ -1,18 +1,28 @@
 publications:
 - title: 'ViSportSent: A Single-Club Vietnamese Football Sentiment Dataset With Hybrid LLM–Human Annotation and Transformer Benchmarks'
   authors: Minh-Luan Pham, Phuc Nguyen, Phuoc Tran
-  venue: IEEE Access
+  venue: IEEE Access, vol. 14, pp. 135406–135425
   venue_short: IEEE Access
   year: 2026
   type: journal
-  status: Accepted
+  status: Published
   selected: true
   pdf: ''
-  doi: ''
+  doi: 10.1109/ACCESS.2026.3728267
   code: https://github.com/minhluanpham1309/ViSportSent
-  url: ''
-  abstract: ''
-  bibtex: ''
+  url: https://ieeexplore.ieee.org/document/11670317
+  abstract: |
+    Vietnamese football commentary on YouTube is dense with club-specific slang, sarcasm, extreme emotion, and Vietnamese–English code-switching, which existing Vietnamese sentiment corpora, built mainly for product reviews or education, do not capture. This paper introduces ViSportSent, a single-club Vietnamese football sentiment dataset of 74,916 comments about Manchester United, gathered from 24 Vietnamese YouTube channels and labelled as positive, negative, or neutral. Three large language models label every comment independently under a slang-aware rubric; two human annotators audit the full 27,201-row disagreement branch and a 3,000-row consensus sample; and the 1,606 rows on which a unanimous human consensus contradicted the LLM majority were adjudicated by a third expert and corrected. Every released row carries a label-source flag with a quantified reliability bound. Across a benchmark of eight sentiment systems retrained on the corrected labels, PhoBERT-base-v2 performs best with a macro-F1 of 0.8103±0.0050 over five seeds, a ranking preserved on a 500-row human-verified sample and evaluated further under video-disjoint, temporal, and channel-disjoint splits. A cross-club probe on five other clubs is dual-annotated (Cohen's κ = 0.943). The dataset and source code are released publicly under a CC BY 4.0 license.
+  bibtex: |
+    @article{pham2026visportsent,
+      title={ViSportSent: A Single-Club Vietnamese Football Sentiment Dataset With Hybrid LLM--Human Annotation and Transformer Benchmarks},
+      author={Pham, Minh-Luan and Nguyen, Phuc and Tran, Phuoc},
+      journal={IEEE Access},
+      volume={14},
+      pages={135406--135425},
+      year={2026},
+      doi={10.1109/ACCESS.2026.3728267}
+    }
 - title: 'VI-MSASar: A Trustworthy Vietnamese Benchmark for Aspect-Based Sentiment Analysis and Sarcasm Detection in Tourism and Restaurant Reviews'
   authors: Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
   venue: EAI International Conference on Artificial Intelligence and Computing (AICON 2026)
