@@ -10,7 +10,7 @@ social:
     - https://github.com/minhluanpham1309
 # Dán mã xác minh Google Search Console vào đây (chỉ phần content="..."):
 webmaster_verifications:
-  google: ""
+  google: "HC59FbUrRUUlO6pK_zO3RyvRx3UkhuSYQxC-Umo-WxI"
 url: "https://luan-homepage.vercel.app"
 baseurl: ""                          # để trống với repo USERNAME.github.io
 lang: en
