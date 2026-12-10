@@ -1,0 +1,11 @@
+---
+layout: page
+title: News
+permalink: /news/
+---
+{% assign news = site.data.news.news | sort: "date" | reverse %}
+<table class="news">
+  {% for n in news %}
+  <tr><th>{{ n.date | date: "%b %-d, %Y" }}</th><td>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</td></tr>
+  {% endfor %}
+</table>

@@ -1,0 +1,16 @@
+projects:
+  - title: Example Research Project
+    period: 2025 – present
+    role: Principal investigator
+    funding: ""
+    image: ""
+    url: ""
+    summary: |
+      Short description of the research project, its goals and main results.
+  - title: Another Project
+    period: 2023 – 2025
+    role: Member
+    funding: Example Funding Agency
+    image: ""
+    url: ""
+    summary: Another short description.

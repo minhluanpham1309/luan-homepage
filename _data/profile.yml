@@ -1,0 +1,25 @@
+name: Luân
+highlight_name: Y. Name          # tên viết tắt sẽ được in đậm trong danh sách tác giả
+position: PhD Student
+affiliation: Department of Computer Science, University Name
+affiliation_url: https://example.edu
+email: you@example.com
+location: Ho Chi Minh City, Vietnam
+photo: /assets/img/profile.svg
+cv_pdf: ""
+bio: |
+  I am a researcher working on **natural language processing** and **machine learning**.
+  This paragraph is a short biography. Edit it from the admin page.
+
+  Feel free to reach out for collaborations.
+interests:
+  - Natural Language Processing
+  - Machine Learning
+  - Vietnamese Language Technology
+links:
+  google_scholar: ""
+  orcid: ""
+  github: ""
+  linkedin: ""
+  researchgate: ""
+  twitter: ""

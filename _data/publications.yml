@@ -1,0 +1,34 @@
+publications:
+  - title: An Example Journal Paper on Vietnamese Sentiment Analysis
+    authors: Y. Name, A. Coauthor, B. Advisor
+    venue: Journal of Example Research
+    venue_short: JER
+    year: 2026
+    type: journal
+    selected: true
+    pdf: ""
+    doi: 10.0000/example.2026.001
+    code: ""
+    url: ""
+    abstract: |
+      This is a placeholder abstract. Replace it with the real abstract from the admin page.
+    bibtex: |
+      @article{name2026example,
+        title={An Example Journal Paper on Vietnamese Sentiment Analysis},
+        author={Name, Y. and Coauthor, A. and Advisor, B.},
+        journal={Journal of Example Research},
+        year={2026}
+      }
+  - title: A Benchmark Dataset for Something Interesting
+    authors: A. Coauthor, Y. Name
+    venue: Proceedings of the Example Conference
+    venue_short: EXCONF
+    year: 2025
+    type: conference
+    selected: false
+    pdf: ""
+    doi: ""
+    code: https://github.com/
+    url: ""
+    abstract: ""
+    bibtex: ""

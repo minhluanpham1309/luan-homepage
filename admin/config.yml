@@ -1,0 +1,159 @@
+# Cấu hình trang quản trị (Sveltia CMS).
+# Đăng nhập: bấm "Sign In with Token" và dán GitHub Personal Access Token
+# (fine-grained, chỉ cấp quyền "Contents: Read and write" cho repo này).
+backend:
+  name: github
+  repo: minhluanpham1309/minhluanpham1309.github.io
+  branch: main
+  commit_messages:
+    create: "Admin: create {{collection}} “{{slug}}”"
+    update: "Admin: update {{collection}} “{{slug}}”"
+    uploadMedia: "Admin: upload “{{path}}”"
+    deleteMedia: "Admin: delete “{{path}}”"
+
+site_url: https://minhluanpham1309.github.io
+display_url: https://minhluanpham1309.github.io
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: content
+    label: Nội dung website
+    editor: { preview: false }
+    files:
+      # ---------- Hồ sơ ----------
+      - name: profile
+        label: Hồ sơ cá nhân (trang chủ)
+        file: _data/profile.yml
+        fields:
+          - { name: name, label: Họ tên hiển thị, widget: string }
+          - { name: highlight_name, label: "Tên in đậm trong danh sách tác giả (đúng như cách viết trong bài báo, ví dụ: L. M. Pham)", widget: string, required: false }
+          - { name: position, label: Chức danh, widget: string, required: false }
+          - { name: affiliation, label: Cơ quan, widget: string, required: false }
+          - { name: affiliation_url, label: Link cơ quan, widget: string, required: false }
+          - { name: email, label: Email công khai, widget: string, required: false }
+          - { name: location, label: Địa điểm, widget: string, required: false }
+          - { name: photo, label: Ảnh đại diện, widget: image, required: false }
+          - { name: cv_pdf, label: File CV (PDF), widget: file, required: false }
+          - { name: bio, label: Giới thiệu (Markdown), widget: markdown }
+          - { name: interests, label: Hướng nghiên cứu, widget: list, field: { name: interest, label: Hướng, widget: string } }
+          - name: links
+            label: Liên kết
+            widget: object
+            fields:
+              - { name: google_scholar, label: Google Scholar, widget: string, required: false }
+              - { name: orcid, label: ORCID, widget: string, required: false }
+              - { name: researchgate, label: ResearchGate, widget: string, required: false }
+              - { name: github, label: GitHub, widget: string, required: false }
+              - { name: linkedin, label: LinkedIn, widget: string, required: false }
+              - { name: twitter, label: X / Twitter, widget: string, required: false }
+
+      # ---------- Bài báo ----------
+      - name: publications
+        label: Bài báo (Publications)
+        file: _data/publications.yml
+        fields:
+          - name: publications
+            label: Danh sách bài báo
+            label_singular: bài báo
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            add_to_top: true
+            fields:
+              - { name: title, label: Tiêu đề, widget: string }
+              - { name: authors, label: "Tác giả (cách nhau bởi dấu phẩy)", widget: string }
+              - { name: venue, label: Tạp chí / Hội nghị, widget: string }
+              - { name: venue_short, label: "Tên viết tắt (hiện ở huy hiệu, ví dụ: ACL)", widget: string, required: false }
+              - { name: year, label: Năm, widget: number, value_type: int }
+              - name: type
+                label: Loại
+                widget: select
+                default: journal
+                options:
+                  - { label: Tạp chí, value: journal }
+                  - { label: Hội nghị, value: conference }
+                  - { label: Preprint, value: preprint }
+                  - { label: Khác, value: other }
+              - { name: selected, label: Hiện ở trang chủ (Selected), widget: boolean, default: false }
+              - { name: pdf, label: File PDF, widget: file, required: false }
+              - { name: doi, label: "DOI (chỉ phần 10.xxxx/...)", widget: string, required: false }
+              - { name: url, label: Link bài báo, widget: string, required: false }
+              - { name: code, label: Link code, widget: string, required: false }
+              - { name: abstract, label: Tóm tắt, widget: text, required: false }
+              - { name: bibtex, label: BibTeX, widget: code, default_language: bibtex, output_code_only: true, allow_language_selection: false, required: false }
+
+      # ---------- Dự án ----------
+      - name: projects
+        label: Dự án nghiên cứu
+        file: _data/projects.yml
+        fields:
+          - name: projects
+            label: Danh sách dự án
+            label_singular: dự án
+            widget: list
+            summary: "{{fields.period}} · {{fields.title}}"
+            fields:
+              - { name: title, label: Tên dự án, widget: string }
+              - { name: period, label: Thời gian, widget: string, required: false }
+              - { name: role, label: Vai trò, widget: string, required: false }
+              - { name: funding, label: Tài trợ, widget: string, required: false }
+              - { name: image, label: Ảnh minh hoạ, widget: image, required: false }
+              - { name: url, label: Link, widget: string, required: false }
+              - { name: summary, label: Mô tả (Markdown), widget: markdown, required: false }
+
+      # ---------- Tin tức ----------
+      - name: news
+        label: Tin tức
+        file: _data/news.yml
+        fields:
+          - name: news
+            label: Danh sách tin
+            label_singular: tin
+            widget: list
+            add_to_top: true
+            summary: "{{fields.date}} · {{fields.text}}"
+            fields:
+              - { name: date, label: Ngày, widget: datetime, time_format: false, format: YYYY-MM-DD }
+              - { name: text, label: Nội dung (Markdown), widget: string }
+
+      # ---------- CV ----------
+      - name: cv
+        label: CV học thuật
+        file: _data/cv.yml
+        fields:
+          - name: education
+            label: Học vấn
+            widget: list
+            summary: "{{fields.period}} · {{fields.degree}}"
+            fields:
+              - { name: degree, label: Bằng cấp, widget: string }
+              - { name: institution, label: Trường, widget: string }
+              - { name: period, label: Thời gian, widget: string }
+              - { name: details, label: Chi tiết, widget: string, required: false }
+          - name: experience
+            label: Kinh nghiệm
+            widget: list
+            summary: "{{fields.period}} · {{fields.title}}"
+            fields:
+              - { name: title, label: Vị trí, widget: string }
+              - { name: organization, label: Đơn vị, widget: string }
+              - { name: period, label: Thời gian, widget: string }
+              - { name: details, label: Chi tiết, widget: text, required: false }
+          - name: awards
+            label: Giải thưởng
+            widget: list
+            summary: "{{fields.year}} · {{fields.title}}"
+            fields:
+              - { name: year, label: Năm, widget: string }
+              - { name: title, label: Giải thưởng, widget: string }
+          - name: service
+            label: Hoạt động học thuật (phản biện, ban chương trình...)
+            widget: list
+            fields:
+              - { name: text, label: Nội dung, widget: string }
+          - name: skills
+            label: Kỹ năng
+            widget: list
+            fields:
+              - { name: category, label: Nhóm, widget: string }
+              - { name: items, label: Chi tiết, widget: string }

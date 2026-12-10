@@ -1,0 +1,10 @@
+{%- assign l = site.data.profile.links -%}
+<div class="social">
+  {% if site.data.profile.email and site.data.profile.email != "" %}<a href="mailto:{{ site.data.profile.email }}" title="Email"><i class="fa-solid fa-envelope"></i></a>{% endif %}
+  {% if l.google_scholar and l.google_scholar != "" %}<a href="{{ l.google_scholar }}" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>{% endif %}
+  {% if l.orcid and l.orcid != "" %}<a href="{{ l.orcid }}" title="ORCID"><i class="ai ai-orcid"></i></a>{% endif %}
+  {% if l.researchgate and l.researchgate != "" %}<a href="{{ l.researchgate }}" title="ResearchGate"><i class="ai ai-researchgate"></i></a>{% endif %}
+  {% if l.github and l.github != "" %}<a href="{{ l.github }}" title="GitHub"><i class="fa-brands fa-github"></i></a>{% endif %}
+  {% if l.linkedin and l.linkedin != "" %}<a href="{{ l.linkedin }}" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+  {% if l.twitter and l.twitter != "" %}<a href="{{ l.twitter }}" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+</div>

@@ -1,0 +1,48 @@
+---
+layout: default
+title: About
+---
+{%- assign p = site.data.profile -%}
+<section class="about">
+  <div class="about-text">
+    <h1 class="name">{{ p.name }}</h1>
+    <p class="position">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} · {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}</p>
+    <div class="bio">{{ p.bio | markdownify }}</div>
+    {% if p.interests.size > 0 %}
+    <div class="interests">
+      <h3>Research interests</h3>
+      <ul class="tags">{% for i in p.interests %}<li>{{ i }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+  <aside class="about-card">
+    <img class="avatar" src="{{ p.photo | default: '/assets/img/profile.svg' | relative_url }}" alt="{{ p.name }}">
+    {% if p.location and p.location != "" %}<p class="muted"><i class="fa-solid fa-location-dot"></i> {{ p.location }}</p>{% endif %}
+    {% include social.html %}
+    {% if p.cv_pdf and p.cv_pdf != "" %}<a class="btn" href="{{ p.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> Download CV</a>{% endif %}
+  </aside>
+</section>
+
+{% assign news = site.data.news.news | sort: "date" | reverse %}
+{% if news.size > 0 %}
+<section>
+  <h2 class="section-title">News</h2>
+  <table class="news">
+    {% for n in news limit: 5 %}
+    <tr><th>{{ n.date | date: "%b %-d, %Y" }}</th><td>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</td></tr>
+    {% endfor %}
+  </table>
+  {% if news.size > 5 %}<p><a href="{{ '/news/' | relative_url }}">All news →</a></p>{% endif %}
+</section>
+{% endif %}
+
+{% assign selected = site.data.publications.publications | where: "selected", true | sort: "year" | reverse %}
+{% if selected.size > 0 %}
+<section>
+  <h2 class="section-title">Selected publications</h2>
+  <ol class="pubs">
+    {% for pub in selected %}{% capture sid %}sel{{ forloop.index }}{% endcapture %}{% include publication.html pub=pub uid=sid %}{% endfor %}
+  </ol>
+  <p><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
+</section>
+{% endif %}

@@ -1,0 +1,21 @@
+# ===== Cấu hình site =====
+# Phần lớn nội dung được sửa qua trang /admin (lưu trong thư mục _data).
+title: "Luân"
+description: "Academic homepage"
+url: "https://minhluanpham1309.github.io"
+baseurl: ""                          # để trống với repo USERNAME.github.io
+lang: en
+
+markdown: kramdown
+kramdown:
+  input: GFM
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - HUONG-DAN.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

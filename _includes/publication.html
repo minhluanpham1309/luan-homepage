@@ -1,0 +1,20 @@
+{%- assign pub = include.pub -%}
+{%- assign hl = site.data.profile.highlight_name -%}
+{%- assign uid = include.uid -%}
+<li class="pub" data-type="{{ pub.type | default: 'other' }}">
+  <div class="pub-badge">{% if pub.venue_short and pub.venue_short != "" %}<span class="badge badge-{{ pub.type | default: 'other' }}">{{ pub.venue_short }}</span>{% endif %}</div>
+  <div class="pub-body">
+    <div class="pub-title">{% if pub.url and pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
+    <div class="pub-authors">{% if hl and hl != "" %}{{ pub.authors | replace: hl, '<strong>HLNAME</strong>' | replace: 'HLNAME', hl }}{% else %}{{ pub.authors }}{% endif %}</div>
+    <div class="pub-venue"><em>{{ pub.venue }}</em>{% if pub.year %}, {{ pub.year }}{% endif %}</div>
+    <div class="pub-links">
+      {% if pub.abstract and pub.abstract != "" %}<button class="btn-sm" onclick="togglePanel('abs-{{ uid }}')">Abstract</button>{% endif %}
+      {% if pub.bibtex and pub.bibtex != "" %}<button class="btn-sm" onclick="togglePanel('bib-{{ uid }}')">BibTeX</button>{% endif %}
+      {% if pub.pdf and pub.pdf != "" %}<a class="btn-sm" href="{{ pub.pdf | relative_url }}">PDF</a>{% endif %}
+      {% if pub.doi and pub.doi != "" %}<a class="btn-sm" href="https://doi.org/{{ pub.doi }}">DOI</a>{% endif %}
+      {% if pub.code and pub.code != "" %}<a class="btn-sm" href="{{ pub.code }}">Code</a>{% endif %}
+    </div>
+    {% if pub.abstract and pub.abstract != "" %}<div class="panel" id="abs-{{ uid }}">{{ pub.abstract | markdownify }}</div>{% endif %}
+    {% if pub.bibtex and pub.bibtex != "" %}<div class="panel" id="bib-{{ uid }}"><pre><code>{{ pub.bibtex | escape }}</code></pre></div>{% endif %}
+  </div>
+</li>

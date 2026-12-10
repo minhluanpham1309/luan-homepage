@@ -1,0 +1,18 @@
+---
+layout: page
+title: Projects
+permalink: /projects/
+description: Research projects
+---
+<div class="projects">
+{% for pr in site.data.projects.projects %}
+  <article class="project">
+    {% if pr.image and pr.image != "" %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}">{% endif %}
+    <div class="project-body">
+      <h3>{% if pr.url and pr.url != "" %}<a href="{{ pr.url }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
+      <p class="muted">{{ pr.period }}{% if pr.role and pr.role != "" %} · {{ pr.role }}{% endif %}{% if pr.funding and pr.funding != "" %} · Funded by {{ pr.funding }}{% endif %}</p>
+      {{ pr.summary | markdownify }}
+    </div>
+  </article>
+{% endfor %}
+</div>
