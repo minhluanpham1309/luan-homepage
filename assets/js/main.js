@@ -75,29 +75,33 @@ function copyBib(btn) {
   setTimeout(tick, 2200);
 })();
 
-/* hero network canvas: nodes + edges, a nod to graphs and language models */
+/* hero canvas: floating NLP tokens in an "embedding space" */
 (function () {
   var c = document.getElementById('hero-net');
   if (!c || reduceMotion) return;
+  var words = ['[CLS]','[SEP]','[MASK]','attention','embedding','tokenize','transformer','PhoBERT','XLM-R','BERT','softmax','F1','κ','##ing','câu','ngữ_nghĩa','cảm_xúc','khía_cạnh','mỉa_mai','RAG','retrieval','knowledge graph','LLM','fine-tune','sentiment','aspect','sarcasm','corpus','annotation','tiếng_Việt','NER','QA','top-k','logits','<s>','</s>','vector','cosine','Q·Kᵀ/√d'];
   var ctx = c.getContext('2d'), pts = [], W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), mouse = { x: -999, y: -999 };
   function size() {
     W = c.offsetWidth; H = c.offsetHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.min(70, Math.floor(W * H / 14000));
-    pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 2 + 1 });
+    var n = Math.min(42, Math.floor(W * H / 22000));
+    pts = []; for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, w: words[i % words.length], s: 11 + Math.random() * 5, a: .25 + Math.random() * .35 });
   }
-  function color(a) { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(125,211,252,' + a + ')' : 'rgba(29,78,216,' + a + ')'; }
+  function dark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function draw() {
     ctx.clearRect(0, 0, W, H);
+    var base = dark() ? '125,211,252' : '29,78,216';
     for (var i = 0; i < pts.length; i++) {
       var p = pts[i]; p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+      if (p.x < -40 || p.x > W + 40) p.vx *= -1; if (p.y < -20 || p.y > H + 20) p.vy *= -1;
       for (var j = i + 1; j < pts.length; j++) {
         var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-        if (d < 15000) { ctx.strokeStyle = color(.22 * (1 - d / 15000)); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+        if (d < 26000) { ctx.strokeStyle = 'rgba(' + base + ',' + (.14 * (1 - d / 26000)) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
       }
-      var md = (p.x - mouse.x) * (p.x - mouse.x) + (p.y - mouse.y) * (p.y - mouse.y);
-      if (md < 22000) { ctx.strokeStyle = 'rgba(20,184,166,' + .35 * (1 - md / 22000) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
-      ctx.fillStyle = color(.6); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      var md = (p.x - mouse.x) * (p.x - mouse.x) + (p.y - mouse.y) * (p.y - mouse.y), near = md < 30000;
+      if (near) { ctx.strokeStyle = 'rgba(20,184,166,' + .4 * (1 - md / 30000) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+      ctx.font = '500 ' + p.s + 'px "JetBrains Mono", monospace';
+      ctx.fillStyle = near ? 'rgba(94,234,212,.95)' : 'rgba(' + base + ',' + p.a + ')';
+      ctx.fillText(p.w, p.x, p.y);
     }
     requestAnimationFrame(draw);
   }
@@ -130,4 +134,42 @@ function copyBib(btn) {
     });
   });
   search && search.addEventListener('input', apply);
+})();
+
+/* NLP inference demo */
+(function () {
+  var data = document.getElementById('nlp-data');
+  if (!data) return;
+  var ex = []; try { ex = JSON.parse(data.textContent) || []; } catch (e) { return; }
+  if (!ex.length) return;
+  var $t = document.getElementById('nlp-text'), $tok = document.getElementById('nlp-tokens'), $out = document.getElementById('nlp-out'),
+      $task = document.getElementById('nlp-task'), $al = document.getElementById('nlp-attn-label');
+  var idx = 0, wait = function (ms) { return new Promise(function (r) { setTimeout(r, reduceMotion ? 0 : ms); }); };
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  async function run() {
+    var e = ex[idx % ex.length]; idx++;
+    $task.textContent = e.task || 'nlp';
+    $t.textContent = ''; $tok.innerHTML = ''; $out.innerHTML = ''; $al.textContent = '# self-attention';
+    for (var i = 0; i <= e.text.length; i++) { $t.textContent = e.text.slice(0, i); await wait(32); }
+    await wait(300);
+    var toks = (e.tokens || []).map(function (s) {
+      var el = document.createElement('span'); el.className = 'tok' + (/^\[.*\]$/.test(s) ? ' special' : ''); el.textContent = s; $tok.appendChild(el); return el;
+    });
+    for (var j = 0; j < toks.length; j++) { toks[j].classList.add('in'); await wait(90); }
+    await wait(350);
+    var f = e.focus || 0, attn = e.attn || [];
+    if (toks[f]) { toks[f].classList.add('focus'); $al.textContent = '# self-attention from "' + toks[f].textContent + '"'; }
+    toks.forEach(function (t, k) { if (k !== f) t.style.setProperty('--a', attn[k] || 0); });
+    await wait(900);
+    for (var m = 0; m < (e.output || []).length; m++) {
+      var o = e.output[m], row = document.createElement('div'); row.className = 'out-row';
+      row.innerHTML = '<span class="out-key">' + esc(o.label) + '</span><span class="out-val ' + esc(o.value) + '">' + esc(o.value) + '</span><span class="out-bar"><span></span></span><span class="out-score">' + Number(o.score).toFixed(2) + '</span>';
+      $out.appendChild(row); await wait(40); row.classList.add('in');
+      (function (r, s) { setTimeout(function () { r.querySelector('.out-bar span').style.width = (s * 100) + '%'; }, 80); })(row, o.score);
+      await wait(380);
+    }
+    await wait(3800);
+    if (!reduceMotion) run();
+  }
+  run();
 })();

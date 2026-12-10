@@ -1,0 +1,26 @@
+# Ví dụ minh hoạ cho khung demo NLP ở trang chủ (chỉ để trình diễn, không phải kết quả thực nghiệm)
+- task: aspect_sentiment
+  text: Đội bóng chơi quá hay nhưng hàng thủ còn yếu
+  tokens: ["[CLS]", "Đội_bóng", "chơi", "quá", "hay", "nhưng", "hàng_thủ", "còn", "yếu", "[SEP]"]
+  focus: 8
+  attn: [0.05, 0.15, 0.1, 0.1, 0.2, 0.45, 0.95, 0.4, 1, 0.05]
+  output:
+    - { label: "đội bóng", value: positive, score: 0.94 }
+    - { label: "hàng thủ", value: negative, score: 0.89 }
+- task: aspect_sentiment
+  text: Phòng sạch sẽ, view đẹp nhưng nhân viên phục vụ chậm
+  tokens: ["[CLS]", "Phòng", "sạch_sẽ", ",", "view", "đẹp", "nhưng", "nhân_viên", "phục_vụ", "chậm", "[SEP]"]
+  focus: 9
+  attn: [0.05, 0.1, 0.15, 0.05, 0.1, 0.15, 0.4, 0.8, 0.9, 1, 0.05]
+  output:
+    - { label: "room", value: positive, score: 0.92 }
+    - { label: "location", value: positive, score: 0.81 }
+    - { label: "service", value: negative, score: 0.90 }
+- task: sarcasm_detection
+  text: Hay quá ha, lại thua 3 bàn nữa rồi 🙃
+  tokens: ["[CLS]", "Hay", "quá", "ha", ",", "lại", "thua", "3", "bàn", "nữa", "rồi", "🙃", "[SEP]"]
+  focus: 1
+  attn: [0.05, 1, 0.6, 0.7, 0.05, 0.5, 0.9, 0.3, 0.3, 0.4, 0.3, 0.85, 0.05]
+  output:
+    - { label: "sarcasm", value: "sarcastic", score: 0.91 }
+    - { label: "sentiment", value: negative, score: 0.87 }

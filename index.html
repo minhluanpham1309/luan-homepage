@@ -10,11 +10,16 @@ title: About
   <canvas id="hero-net" aria-hidden="true"></canvas>
   <div class="container hero-inner">
     <div class="hero-text reveal">
+      <div class="hero-id">
+        <img class="avatar-sm" src="{{ p.photo | default: '/assets/img/profile.svg' | relative_url }}" alt="{{ p.name }}">
+        <span class="role-badge"><i class="fa-solid fa-language"></i> NLP Researcher</span>
+      </div>
       <p class="hello">&gt; hello_world: I'm</p>
       <h1 class="hero-name"><span class="grad-text">{{ p.name }}</span></h1>
       <p class="hero-role">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} <span class="at">@</span> {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}</p>
+      <p class="hero-tagline">Teaching machines to <span class="hl">understand Vietnamese</span>: sentiment, sarcasm and knowledge-grounded question answering.</p>
       {% if p.interests.size > 0 %}
-      <p class="typer">Working on <span id="typed" data-words="{{ p.interests | join: '|' | escape }}">{{ p.interests[0] }}</span><span class="caret">|</span></p>
+      <p class="typer"><span class="prompt">$</span> research --topic <span id="typed" data-words="{{ p.interests | join: '|' | escape }}">{{ p.interests[0] }}</span><span class="caret">▍</span></p>
       {% endif %}
       <div class="hero-cta">
         <a class="btn btn-primary" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> Publications</a>
@@ -23,12 +28,27 @@ title: About
       </div>
       {% include social.html %}
     </div>
-    <div class="hero-photo reveal">
-      <div class="avatar-ring"><img class="avatar" src="{{ p.photo | default: '/assets/img/profile.svg' | relative_url }}" alt="{{ p.name }}"></div>
-      {% if p.location and p.location != "" %}<span class="loc-pill"><i class="fa-solid fa-location-dot"></i> {{ p.location }}</span>{% endif %}
+    <div class="hero-demo reveal">
+      <div class="nlp-card" id="nlp-demo">
+        <div class="nlp-head">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="nlp-title">phobert_absa.predict()</span>
+          <span class="nlp-task" id="nlp-task">aspect_sentiment</span>
+        </div>
+        <div class="nlp-body">
+          <div class="nlp-line"><span class="k">&gt;&gt;&gt;</span> text = "<span id="nlp-text"></span><span class="caret">▍</span>"</div>
+          <div class="nlp-label"># tokenize → subwords</div>
+          <div class="nlp-tokens" id="nlp-tokens"></div>
+          <div class="nlp-label" id="nlp-attn-label"># self-attention</div>
+          <div class="nlp-label"># output</div>
+          <div class="nlp-out" id="nlp-out"></div>
+        </div>
+        <div class="nlp-foot"><span><i class="fa-solid fa-circle"></i> model ready</span><span>illustrative demo</span></div>
+      </div>
+      <script type="application/json" id="nlp-data">{{ site.data.demo | jsonify }}</script>
     </div>
   </div>
-  <div class="container">
+<div class="container">
     <div class="stats reveal">
       <div class="stat"><span class="num" data-count="{{ allpubs.size }}">{{ allpubs.size }}</span><span class="lbl">Publications</span></div>
       <div class="stat"><span class="num" data-count="{{ allprojects.size }}">{{ allprojects.size }}</span><span class="lbl">Research projects</span></div>

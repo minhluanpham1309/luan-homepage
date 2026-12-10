@@ -20,3 +20,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - vercel.json
+  - _data/demo.yml.bak
