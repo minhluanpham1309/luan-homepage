@@ -74,6 +74,7 @@ collections:
                   - { label: Hội nghị, value: conference }
                   - { label: Preprint, value: preprint }
                   - { label: Khác, value: other }
+              - { name: status, label: "Tình trạng (ví dụ: Accepted, Under review, Published)", widget: string, required: false }
               - { name: selected, label: Hiện ở trang chủ (Selected), widget: boolean, default: false }
               - { name: pdf, label: File PDF, widget: file, required: false }
               - { name: doi, label: "DOI (chỉ phần 10.xxxx/...)", widget: string, required: false }

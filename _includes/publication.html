@@ -9,7 +9,7 @@
   <div class="pub-body">
     <div class="pub-title">{% if pub.url and pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
     <div class="pub-authors">{% if hl and hl != "" %}{{ pub.authors | replace: hl, '<strong>HLNAME</strong>' | replace: 'HLNAME', hl }}{% else %}{{ pub.authors }}{% endif %}</div>
-    <div class="pub-venue"><i class="fa-solid fa-building-columns"></i> <em>{{ pub.venue }}</em></div>
+    <div class="pub-venue"><i class="fa-solid fa-building-columns"></i> <em>{{ pub.venue }}</em>{% if pub.status and pub.status != "" %}{% assign st = pub.status | downcase %} <span class="pub-status{% if st contains 'review' or st contains 'submitted' %} is-review{% endif %}">{{ pub.status }}</span>{% endif %}</div>
     <div class="pub-links">
       {% if pub.abstract and pub.abstract != "" %}<button class="btn-sm" onclick="togglePanel(this,'abs-{{ uid }}')"><i class="fa-solid fa-align-left"></i> Abstract</button>{% endif %}
       {% if pub.bibtex and pub.bibtex != "" %}<button class="btn-sm" onclick="togglePanel(this,'bib-{{ uid }}')"><i class="fa-solid fa-quote-right"></i> BibTeX</button>{% endif %}

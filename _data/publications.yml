@@ -5,6 +5,7 @@ publications:
     venue_short: IEEE Access
     year: 2026
     type: journal
+    status: "Accepted"
     selected: true
     pdf: ""
     doi: ""
@@ -18,6 +19,7 @@ publications:
     venue_short: AICON 2026
     year: 2026
     type: conference
+    status: "Accepted"
     selected: true
     pdf: ""
     doi: ""
@@ -31,6 +33,7 @@ publications:
     venue_short: IASC
     year: 2026
     type: journal
+    status: "Under review"
     selected: true
     pdf: ""
     doi: ""
@@ -50,6 +53,21 @@ publications:
     venue_short: FAIR 2026
     year: 2026
     type: conference
+    status: "Accepted"
+    selected: false
+    pdf: ""
+    doi: ""
+    code: ""
+    url: ""
+    abstract: ""
+    bibtex: ""
+  - title: "Cross-Dataset Evaluation of Collaborative Filtering and Graph-Based Models for POI Recommendation"
+    authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
+    venue: International Journal of Innovative Computing, Information and Control (IJICIC)
+    venue_short: IJICIC
+    year: 2026
+    type: journal
+    status: "Accepted"
     selected: false
     pdf: ""
     doi: ""
@@ -63,6 +81,7 @@ publications:
     venue_short: IAENG IJCS
     year: 2026
     type: journal
+    status: "Under review (Round 2)"
     selected: false
     pdf: ""
     doi: ""
