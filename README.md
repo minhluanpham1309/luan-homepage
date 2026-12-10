@@ -53,3 +53,6 @@ bundle exec jekyll serve
 - Màu chủ đạo: biến `--accent` trong `assets/css/main.css`.
 - Menu: `_includes/header.html`.
 - Trang: `index.html`, `publications.html`, `projects.html`, `cv.html`, `news.html`.
+
+---
+Live: https://luan-homepage.vercel.app · Admin: https://luan-homepage.vercel.app/admin/ (deploy tự động bằng Vercel khi có commit vào `main`)
