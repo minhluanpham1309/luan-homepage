@@ -1,11 +1,50 @@
 publications:
+  - title: "ViSportSent: A Single-Club Vietnamese Football Sentiment Dataset With Hybrid LLM–Human Annotation and Transformer Benchmarks"
+    authors: Luan Pham, Phuoc Tran, Minh Phuc Nguyen
+    venue: IEEE Access
+    venue_short: IEEE Access
+    year: 2026
+    type: journal
+    selected: true
+    pdf: ""
+    doi: ""
+    code: https://github.com/minhluanpham1309/ViSportSent
+    url: ""
+    abstract: ""
+    bibtex: ""
+  - title: "VI-MSASar: A Trustworthy Vietnamese Benchmark for Aspect-Based Sentiment Analysis and Sarcasm Detection in Tourism and Restaurant Reviews"
+    authors: Luan Pham, Ha Huynh, Phuoc Tran
+    venue: EAI International Conference on Artificial Intelligence and Computing (AICON 2026), Springer LNICST
+    venue_short: AICON 2026
+    year: 2026
+    type: conference
+    selected: true
+    pdf: ""
+    doi: ""
+    code: ""
+    url: ""
+    abstract: ""
+    bibtex: ""
+  - title: "Developing an Automatic Question Answering System for Primary-Level Informatics Using Transformer Models"
+    authors: Thom Nguyen, Luan Pham, Ha Huynh, Phuong Tran, Phuoc Tran
+    venue: FAIR 2026
+    venue_short: FAIR 2026
+    year: 2026
+    type: conference
+    selected: false
+    pdf: ""
+    doi: ""
+    code: ""
+    url: ""
+    abstract: ""
+    bibtex: ""
   - title: "Under-Annotation, Not Domain Shift: A Human-Verified Diagnosis of Multilingual Transformer Models for Multi-Label Aspect Classification of Hospitality Reviews"
     authors: Phuoc Tran, Luan Pham, Ha Huynh, Thom Nguyen
     venue: Manuscript under review
     venue_short: Under review
     year: 2026
     type: preprint
-    selected: true
+    selected: false
     pdf: ""
     doi: ""
     code: https://github.com/minhluanpham1309/under-annotation-absa

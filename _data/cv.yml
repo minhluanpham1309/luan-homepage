@@ -1,7 +1,25 @@
-education: []
-experience: []
+education:
+  - degree: M.Sc. in Information Technology (in progress)
+    institution: Lac Hong University, Dong Nai
+    period: 2024 – present
+    details: "Thesis: Cross-lingual multimodal sentiment analysis for hotel and restaurant services. Advisors: Dr. Phuoc Tran, Dr. Binh Long Tran"
+  - degree: B.Sc. in Information Technology
+    institution: Lac Hong University, Dong Nai
+    period: 2015 – 2020
+    details: ""
+experience:
+  - title: Software Developer
+    organization: Faber Vietnam Co., Ltd.
+    period: 2020 – present
+    details: ""
+  - title: Software Developer
+    organization: Vietnam General Software Bank Co., Ltd.
+    period: 2019 – 2020
+    details: ""
 awards: []
-service: []
+service:
+  - text: "Reviewer: ICCIES 2027 (International Conference on Computational Intelligence in Engineering Science)"
+  - text: "Reviewer: IEEE Access"
 skills:
   - category: Programming
     items: Python, PyTorch, Hugging Face Transformers, LaTeX

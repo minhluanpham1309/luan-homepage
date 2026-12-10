@@ -1,3 +1,11 @@
 news:
   - date: 2026-12-10
     text: My academic homepage is online.
+  - date: 2026-11-24
+    text: Served as a reviewer for **ICCIES 2027**.
+  - date: 2026-10-15
+    text: Our paper on question answering for primary-level informatics was accepted at **FAIR 2026**.
+  - date: 2026-09-15
+    text: "**VI-MSASar** was accepted at **EAI AICON 2026** (Springer LNICST)."
+  - date: 2026-08-15
+    text: "**ViSportSent** was accepted in **IEEE Access**."

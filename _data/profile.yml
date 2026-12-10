@@ -1,11 +1,11 @@
 name: Luan Pham
 highlight_name: Luan Pham
-position: Researcher in Natural Language Processing
-affiliation: ""
-affiliation_url: ""
-email: ""
-location: Vietnam
-photo: /assets/img/profile.svg
+position: M.Sc. Student in Information Technology
+affiliation: Lac Hong University
+affiliation_url: https://lhu.edu.vn
+email: 925000108@lachong.edu.vn
+location: Dong Nai, Vietnam
+photo: /assets/img/luan.jpg
 cv_pdf: ""
 bio: |
   I work on **natural language processing for Vietnamese and other low-resource languages**.
