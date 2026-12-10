@@ -3,7 +3,7 @@
 # (fine-grained, chỉ cấp quyền "Contents: Read and write" cho repo này).
 backend:
   name: github
-  repo: minhluanpham1309/minhluanpham1309.github.io
+  repo: minhluanpham1309/luan-homepage
   branch: main
   commit_messages:
     create: "Admin: create {{collection}} “{{slug}}”"
@@ -11,8 +11,8 @@ backend:
     uploadMedia: "Admin: upload “{{path}}”"
     deleteMedia: "Admin: delete “{{path}}”"
 
-site_url: https://minhluanpham1309.github.io
-display_url: https://minhluanpham1309.github.io
+site_url: https://luan-homepage.vercel.app
+display_url: https://luan-homepage.vercel.app
 media_folder: assets/uploads
 public_folder: /assets/uploads
 

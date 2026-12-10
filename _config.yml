@@ -2,7 +2,7 @@
 # Phần lớn nội dung được sửa qua trang /admin (lưu trong thư mục _data).
 title: "Luân"
 description: "Academic homepage"
-url: "https://minhluanpham1309.github.io"
+url: "https://luan-homepage.vercel.app"
 baseurl: ""                          # để trống với repo USERNAME.github.io
 lang: en
 
