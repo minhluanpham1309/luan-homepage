@@ -8,10 +8,10 @@ education:
     period: 2015 – 2020
     details: ""
 experience:
-  - title: Software Developer
+  - title: Senior Software Engineer
     organization: Faber Vietnam Co., Ltd.
     period: 2020 – present
-    details: ""
+    details: "Backend development in Java with MySQL and Redis; cloud infrastructure on AWS provisioned with Terraform; CI/CD pipelines and source control on GitHub."
   - title: Software Developer
     organization: Vietnam General Software Bank Co., Ltd.
     period: 2019 – 2020
@@ -23,6 +23,8 @@ service:
 skills:
   - category: Programming
     items: Python, PyTorch, Hugging Face Transformers, LaTeX
+  - category: Software engineering
+    items: Java, MySQL, Redis, AWS, Terraform (Infrastructure as Code), CI/CD, GitHub, Git
   - category: Research methods
     items: Dataset construction, LLM-assisted annotation, inter-annotator agreement, statistical significance testing
   - category: Languages

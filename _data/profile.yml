@@ -16,6 +16,9 @@ bio: |
   measuring annotation quality, and checking whether reported gains hold up under
   controlled comparisons and proper statistical tests.
 
+  Alongside research, I work as a **Senior Software Engineer at Faber Vietnam**, building
+  Java backends on AWS (MySQL, Redis) with infrastructure managed by Terraform and CI/CD on GitHub.
+
   I am open to collaborations on Vietnamese NLP resources and evaluation.
 interests:
   - Vietnamese NLP
