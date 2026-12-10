@@ -98,6 +98,7 @@ collections:
               - { name: role, label: Vai trò, widget: string, required: false }
               - { name: funding, label: Tài trợ, widget: string, required: false }
               - { name: image, label: Ảnh minh hoạ, widget: image, required: false }
+              - { name: icon, label: "Icon khi không có ảnh (Font Awesome, ví dụ: fa-solid fa-robot)", widget: string, required: false }
               - { name: url, label: Link, widget: string, required: false }
               - { name: summary, label: Mô tả (Markdown), widget: markdown, required: false }
 

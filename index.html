@@ -3,46 +3,80 @@ layout: default
 title: About
 ---
 {%- assign p = site.data.profile -%}
-<section class="about">
-  <div class="about-text">
-    <h1 class="name">{{ p.name }}</h1>
-    <p class="position">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} · {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}</p>
-    <div class="bio">{{ p.bio | markdownify }}</div>
-    {% if p.interests.size > 0 %}
-    <div class="interests">
-      <h3>Research interests</h3>
-      <ul class="tags">{% for i in p.interests %}<li>{{ i }}</li>{% endfor %}</ul>
+{%- assign allpubs = site.data.publications.publications -%}
+{%- assign allprojects = site.data.projects.projects -%}
+{%- assign news = site.data.news.news | sort: "date" | reverse -%}
+<section class="hero">
+  <canvas id="hero-net" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <div class="hero-text reveal">
+      <p class="hello"><span class="wave">👋</span> Hello, I'm</p>
+      <h1 class="hero-name"><span class="grad-text">{{ p.name }}</span></h1>
+      <p class="hero-role">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} <span class="at">@</span> {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}</p>
+      {% if p.interests.size > 0 %}
+      <p class="typer">Working on <span id="typed" data-words="{{ p.interests | join: '|' | escape }}">{{ p.interests[0] }}</span><span class="caret">|</span></p>
+      {% endif %}
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> Publications</a>
+        {% if p.cv_pdf and p.cv_pdf != "" %}<a class="btn btn-ghost" href="{{ p.cv_pdf | relative_url }}"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>{% else %}<a class="btn btn-ghost" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> View CV</a>{% endif %}
+        {% if p.email and p.email != "" %}<a class="btn btn-ghost" href="mailto:{{ p.email }}"><i class="fa-solid fa-paper-plane"></i> Contact</a>{% endif %}
+      </div>
+      {% include social.html %}
     </div>
-    {% endif %}
+    <div class="hero-photo reveal">
+      <div class="avatar-ring"><img class="avatar" src="{{ p.photo | default: '/assets/img/profile.svg' | relative_url }}" alt="{{ p.name }}"></div>
+      {% if p.location and p.location != "" %}<span class="loc-pill"><i class="fa-solid fa-location-dot"></i> {{ p.location }}</span>{% endif %}
+    </div>
   </div>
-  <aside class="about-card">
-    <img class="avatar" src="{{ p.photo | default: '/assets/img/profile.svg' | relative_url }}" alt="{{ p.name }}">
-    {% if p.location and p.location != "" %}<p class="muted"><i class="fa-solid fa-location-dot"></i> {{ p.location }}</p>{% endif %}
-    {% include social.html %}
-    {% if p.cv_pdf and p.cv_pdf != "" %}<a class="btn" href="{{ p.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> Download CV</a>{% endif %}
-  </aside>
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><span class="num" data-count="{{ allpubs.size }}">{{ allpubs.size }}</span><span class="lbl">Publications</span></div>
+      <div class="stat"><span class="num" data-count="{{ allprojects.size }}">{{ allprojects.size }}</span><span class="lbl">Research projects</span></div>
+      <div class="stat"><span class="num" data-count="{{ p.interests.size }}">{{ p.interests.size }}</span><span class="lbl">Research areas</span></div>
+      <div class="stat"><span class="num" data-count="{{ news.size }}">{{ news.size }}</span><span class="lbl">News updates</span></div>
+    </div>
+  </div>
 </section>
 
-{% assign news = site.data.news.news | sort: "date" | reverse %}
-{% if news.size > 0 %}
-<section>
-  <h2 class="section-title">News</h2>
-  <table class="news">
-    {% for n in news limit: 5 %}
-    <tr><th>{{ n.date | date: "%b %-d, %Y" }}</th><td>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</td></tr>
-    {% endfor %}
-  </table>
-  {% if news.size > 5 %}<p><a href="{{ '/news/' | relative_url }}">All news →</a></p>{% endif %}
-</section>
-{% endif %}
+<main class="container home-main">
+  <section class="grid-2">
+    <div class="card glass reveal">
+      <h2 class="h-sec"><i class="fa-solid fa-user-astronaut"></i> About me</h2>
+      <div class="bio">{{ p.bio | markdownify }}</div>
+    </div>
+    <div class="card glass reveal">
+      <h2 class="h-sec"><i class="fa-solid fa-flask"></i> Research interests</h2>
+      <ul class="interest-list">{% for i in p.interests %}<li><span class="dot"></span>{{ i }}</li>{% endfor %}</ul>
+    </div>
+  </section>
 
-{% assign selected = site.data.publications.publications | where: "selected", true | sort: "year" | reverse %}
-{% if selected.size > 0 %}
-<section>
-  <h2 class="section-title">Selected publications</h2>
-  <ol class="pubs">
-    {% for pub in selected %}{% capture sid %}sel{{ forloop.index }}{% endcapture %}{% include publication.html pub=pub uid=sid %}{% endfor %}
-  </ol>
-  <p><a href="{{ '/publications/' | relative_url }}">All publications →</a></p>
-</section>
-{% endif %}
+  {% if news.size > 0 %}
+  <section class="reveal">
+    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-bolt"></i> Latest news</h2>{% if news.size > 4 %}<a href="{{ '/news/' | relative_url }}" class="more">All news <i class="fa-solid fa-arrow-right"></i></a>{% endif %}</div>
+    <ul class="news-list">
+      {% for n in news limit: 4 %}
+      <li class="news-item"><span class="news-date">{{ n.date | date: "%b %-d, %Y" }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% assign selected = allpubs | where: "selected", true | sort: "year" | reverse %}
+  {% if selected.size > 0 %}
+  <section class="reveal">
+    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-star"></i> Selected publications</h2><a href="{{ '/publications/' | relative_url }}" class="more">All publications <i class="fa-solid fa-arrow-right"></i></a></div>
+    <ol class="pubs">
+      {% for pub in selected %}{% capture sid %}sel{{ forloop.index }}{% endcapture %}{% include publication.html pub=pub uid=sid %}{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if allprojects.size > 0 %}
+  <section class="reveal">
+    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-diagram-project"></i> Featured projects</h2><a href="{{ '/projects/' | relative_url }}" class="more">All projects <i class="fa-solid fa-arrow-right"></i></a></div>
+    <div class="proj-grid">
+      {% for pr in allprojects limit: 3 %}{% include project.html pr=pr i=forloop.index %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+</main>

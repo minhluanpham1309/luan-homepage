@@ -1,6 +1,11 @@
 {%- assign p = site.data.profile -%}
 <footer class="site-footer">
-  <div class="container">
-    © {{ site.time | date: "%Y" }} {{ p.name }}. Last updated {{ site.time | date: "%B %-d, %Y" }}.
+  <div class="container footer-inner">
+    <div>
+      <strong>{{ p.name }}</strong>
+      <p class="muted">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} · {{ p.affiliation }}{% endif %}</p>
+    </div>
+    {% include social.html %}
   </div>
+  <div class="container footer-bottom muted">© {{ site.time | date: "%Y" }} {{ p.name }} · Last updated {{ site.time | date: "%B %-d, %Y" }}</div>
 </footer>

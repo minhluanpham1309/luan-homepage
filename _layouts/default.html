@@ -7,7 +7,8 @@
   {% seo title=false %}
   <title>{% if page.title and page.url != '/' %}{{ page.title }} | {% endif %}{{ p.name | default: site.title }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
@@ -19,12 +20,25 @@
     })();
   </script>
 </head>
-<body>
+<body class="{% if page.url == '/' %}is-home{% endif %}">
+  <div class="bg-aurora" aria-hidden="true"><span></span><span></span><span></span></div>
   {% include header.html %}
-  <main class="container">
+  {% if page.url == '/' %}
+    {{ content }}
+  {% else %}
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{{ p.name }}</p>
+      <h1 class="page-title"><span class="grad-text">{{ page.title }}</span></h1>
+      {% if page.description %}<p class="page-desc">{{ page.description }}</p>{% endif %}
+    </div>
+  </section>
+  <main class="container page-main">
     {{ content }}
   </main>
+  {% endif %}
   {% include footer.html %}
+  <button class="to-top" aria-label="Back to top" onclick="window.scrollTo({top:0})"><i class="fa-solid fa-arrow-up"></i></button>
   <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
 </body>
 </html>

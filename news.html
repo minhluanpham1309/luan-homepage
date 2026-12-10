@@ -2,10 +2,11 @@
 layout: page
 title: News
 permalink: /news/
+description: Updates on papers, talks and projects.
 ---
 {% assign news = site.data.news.news | sort: "date" | reverse %}
-<table class="news">
+<ul class="news-list">
   {% for n in news %}
-  <tr><th>{{ n.date | date: "%b %-d, %Y" }}</th><td>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</td></tr>
+  <li class="news-item reveal"><span class="news-date">{{ n.date | date: "%b %-d, %Y" }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
   {% endfor %}
-</table>
+</ul>

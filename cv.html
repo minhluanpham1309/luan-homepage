@@ -1,33 +1,34 @@
 ---
 layout: page
-title: CV
+title: Curriculum Vitae
 permalink: /cv/
+description: Education, experience, publications and service.
 ---
 {%- assign cv = site.data.cv -%}
-{% if site.data.profile.cv_pdf and site.data.profile.cv_pdf != "" %}<p><a class="btn" href="{{ site.data.profile.cv_pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> Download PDF</a></p>{% endif %}
+{%- assign hl = site.data.profile.highlight_name -%}
+{% if site.data.profile.cv_pdf and site.data.profile.cv_pdf != "" %}<p class="reveal"><a class="btn btn-primary" href="{{ site.data.profile.cv_pdf | relative_url }}"><i class="fa-solid fa-file-arrow-down"></i> Download PDF</a></p>{% endif %}
 
-{% if cv.education.size > 0 %}<h2 class="section-title">Education</h2>
+{% if cv.education.size > 0 %}<section class="cv-sec reveal"><h2 class="h-sec"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
 <ul class="timeline">{% for e in cv.education %}
-  <li><span class="period">{{ e.period }}</span><div><strong>{{ e.degree }}</strong><br>{{ e.institution }}{% if e.details and e.details != "" %}<div class="muted">{{ e.details | markdownify }}</div>{% endif %}</div></li>
-{% endfor %}</ul>{% endif %}
+  <li><span class="period">{{ e.period }}</span><div class="tl-card"><strong>{{ e.degree }}</strong><div>{{ e.institution }}</div>{% if e.details and e.details != "" %}<div class="muted">{{ e.details | markdownify }}</div>{% endif %}</div></li>
+{% endfor %}</ul></section>{% endif %}
 
-{% if cv.experience.size > 0 %}<h2 class="section-title">Experience</h2>
+{% if cv.experience.size > 0 %}<section class="cv-sec reveal"><h2 class="h-sec"><i class="fa-solid fa-briefcase"></i> Experience</h2>
 <ul class="timeline">{% for e in cv.experience %}
-  <li><span class="period">{{ e.period }}</span><div><strong>{{ e.title }}</strong><br>{{ e.organization }}{% if e.details and e.details != "" %}<div class="muted">{{ e.details | markdownify }}</div>{% endif %}</div></li>
-{% endfor %}</ul>{% endif %}
+  <li><span class="period">{{ e.period }}</span><div class="tl-card"><strong>{{ e.title }}</strong><div>{{ e.organization }}</div>{% if e.details and e.details != "" %}<div class="muted">{{ e.details | markdownify }}</div>{% endif %}</div></li>
+{% endfor %}</ul></section>{% endif %}
 
 {% assign cvpubs = site.data.publications.publications | sort: "year" | reverse %}
-{% if cvpubs.size > 0 %}<h2 class="section-title">Publications</h2>
+{% if cvpubs.size > 0 %}<section class="cv-sec reveal"><h2 class="h-sec"><i class="fa-solid fa-book"></i> Publications</h2>
 <ol class="cv-pubs">{% for pub in cvpubs %}
-  {%- assign hl = site.data.profile.highlight_name -%}
   <li>{% if hl and hl != "" %}{{ pub.authors | replace: hl, '<strong>HLN</strong>' | replace: 'HLN', hl }}{% else %}{{ pub.authors }}{% endif %}. {{ pub.title }}. <em>{{ pub.venue }}</em>, {{ pub.year }}.{% if pub.doi and pub.doi != "" %} <a href="https://doi.org/{{ pub.doi }}">doi:{{ pub.doi }}</a>{% endif %}</li>
-{% endfor %}</ol>{% endif %}
+{% endfor %}</ol></section>{% endif %}
 
-{% if cv.awards.size > 0 %}<h2 class="section-title">Awards &amp; Honors</h2>
-<ul class="timeline">{% for a in cv.awards %}<li><span class="period">{{ a.year }}</span><div>{{ a.title | markdownify | remove: '<p>' | remove: '</p>' }}</div></li>{% endfor %}</ul>{% endif %}
+{% if cv.awards.size > 0 %}<section class="cv-sec reveal"><h2 class="h-sec"><i class="fa-solid fa-trophy"></i> Awards &amp; Honors</h2>
+<ul class="timeline">{% for a in cv.awards %}<li><span class="period">{{ a.year }}</span><div class="tl-card">{{ a.title | markdownify | remove: '<p>' | remove: '</p>' }}</div></li>{% endfor %}</ul></section>{% endif %}
 
-{% if cv.service.size > 0 %}<h2 class="section-title">Academic Service</h2>
-<ul>{% for s in cv.service %}<li>{{ s.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>{% endif %}
+{% if cv.service.size > 0 %}<section class="cv-sec reveal"><h2 class="h-sec"><i class="fa-solid fa-hands-holding-circle"></i> Academic Service</h2>
+<ul class="plain-list">{% for s in cv.service %}<li>{{ s.text | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul></section>{% endif %}
 
-{% if cv.skills.size > 0 %}<h2 class="section-title">Skills</h2>
-<ul class="timeline">{% for s in cv.skills %}<li><span class="period">{{ s.category }}</span><div>{{ s.items }}</div></li>{% endfor %}</ul>{% endif %}
+{% if cv.skills.size > 0 %}<section class="cv-sec reveal"><h2 class="h-sec"><i class="fa-solid fa-screwdriver-wrench"></i> Skills</h2>
+<div class="skills">{% for s in cv.skills %}<div class="skill card glass"><h4>{{ s.category }}</h4><div class="skill-tags">{% assign its = s.items | split: "," %}{% for it in its %}<span>{{ it | strip }}</span>{% endfor %}</div></div>{% endfor %}</div></section>{% endif %}
