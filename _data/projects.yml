@@ -1,48 +1,70 @@
 projects:
-  - title: ViSportSent – Vietnamese sports-comment sentiment
-    period: ""
-    role: ""
-    funding: ""
-    image: ""
-    url: https://github.com/minhluanpham1309/ViSportSent
-    summary: |
-      A sentiment dataset of Vietnamese football fan comments collected from YouTube.
-      The pipeline filters football-related comments, labels them with LLM assistance
-      (Gemini, GPT) followed by human checking, reports inter-annotator agreement (Cohen's κ),
-      and compares models with McNemar's test.
-  - title: Under-annotation in multilingual aspect classification
-    period: ""
-    role: ""
-    funding: ""
-    image: ""
-    url: https://github.com/minhluanpham1309/under-annotation-absa
-    summary: |
-      A diagnosis of why multilingual transformers lose recall on Vietnamese hotel reviews:
-      a human-verified target set shows the main cause is missing labels in training data,
-      not domain shift.
-  - title: RAG with knowledge graphs for Vietnamese history and tourism QA
-    period: ""
-    role: ""
-    funding: ""
-    image: ""
-    url: ""
-    summary: |
-      Question answering over Vietnamese history and tourism documents that combines vector
-      retrieval with knowledge-graph evidence selection, evaluated with RAGAS metrics under a
-      controlled amount of context given to the generator.
-  - title: Multimodal sarcasm detection for Vietnamese
-    period: ""
-    role: ""
-    funding: ""
-    image: ""
-    url: ""
-    summary: |
-      Resources and models for detecting sarcasm in Vietnamese social-media posts that combine
-      text and images, with attention to label noise and evaluation bias.
-  - title: MU Sentiment Analyzer (demo)
-    period: ""
-    role: ""
-    funding: ""
-    image: ""
-    url: https://github.com/minhluanpham1309/SentimentAnalyzerCommentMU
-    summary: A web demo that classifies the sentiment of Vietnamese Manchester United fan comments.
+- title: ViSportSent – Vietnamese sports-comment sentiment
+  title_vi: ViSportSent – Phân tích cảm xúc bình luận thể thao tiếng Việt
+  period: ''
+  role: ''
+  funding: ''
+  image: ''
+  url: https://github.com/minhluanpham1309/ViSportSent
+  summary: |
+    A sentiment dataset of Vietnamese football fan comments collected from YouTube.
+    The pipeline filters football-related comments, labels them with LLM assistance
+    (Gemini, GPT) followed by human checking, reports inter-annotator agreement (Cohen's κ),
+    and compares models with McNemar's test.
+  summary_vi: |
+    Dataset cảm xúc gồm bình luận tiếng Việt của người hâm mộ bóng đá, thu thập từ YouTube.
+    Pipeline lọc các bình luận liên quan đến bóng đá, gán nhãn bằng LLM (Gemini, GPT) rồi cho người
+    kiểm tra lại, báo cáo độ đồng thuận giữa người gán nhãn (Cohen's κ) và so sánh các mô hình bằng
+    kiểm định McNemar.
+- title: Under-annotation in multilingual aspect classification
+  title_vi: Thiếu nhãn trong phân loại khía cạnh đa ngôn ngữ
+  period: ''
+  role: ''
+  funding: ''
+  image: ''
+  url: https://github.com/minhluanpham1309/under-annotation-absa
+  summary: |
+    A diagnosis of why multilingual transformers lose recall on Vietnamese hotel reviews:
+    a human-verified target set shows the main cause is missing labels in training data,
+    not domain shift.
+  summary_vi: |
+    Phân tích vì sao các mô hình transformer đa ngôn ngữ bị giảm recall trên đánh giá khách sạn tiếng Việt.
+    Tập kiểm thử có người kiểm tra cho thấy nguyên nhân chính là dữ liệu huấn luyện bị thiếu nhãn,
+    chứ không phải domain shift.
+- title: RAG with knowledge graphs for Vietnamese history and tourism QA
+  title_vi: RAG kết hợp knowledge graph cho hỏi đáp lịch sử và du lịch Việt Nam
+  period: ''
+  role: ''
+  funding: ''
+  image: ''
+  url: ''
+  summary: |
+    Question answering over Vietnamese history and tourism documents that combines vector
+    retrieval with knowledge-graph evidence selection, evaluated with RAGAS metrics under a
+    controlled amount of context given to the generator.
+  summary_vi: |
+    Hỏi đáp trên tài liệu lịch sử và du lịch Việt Nam, kết hợp vector retrieval với evidence selection
+    từ knowledge graph. Hệ thống được đánh giá bằng các metric của RAGAS, trong điều kiện kiểm soát
+    lượng ngữ cảnh đưa vào generator.
+- title: Multimodal sarcasm detection for Vietnamese
+  title_vi: Phát hiện mỉa mai đa phương thức cho tiếng Việt
+  period: ''
+  role: ''
+  funding: ''
+  image: ''
+  url: ''
+  summary: |
+    Resources and models for detecting sarcasm in Vietnamese social-media posts that combine
+    text and images, with attention to label noise and evaluation bias.
+  summary_vi: |
+    Dataset và mô hình phát hiện mỉa mai trong bài đăng mạng xã hội tiếng Việt có cả văn bản và hình ảnh,
+    chú trọng đến nhiễu nhãn và độ chệch khi đánh giá.
+- title: MU Sentiment Analyzer (demo)
+  title_vi: MU Sentiment Analyzer (demo)
+  period: ''
+  role: ''
+  funding: ''
+  image: ''
+  url: https://github.com/minhluanpham1309/SentimentAnalyzerCommentMU
+  summary: A web demo that classifies the sentiment of Vietnamese Manchester United fan comments.
+  summary_vi: Bản demo web phân loại cảm xúc bình luận tiếng Việt của người hâm mộ Manchester United.

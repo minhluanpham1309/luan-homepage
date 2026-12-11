@@ -1,3 +1,14 @@
+/* language toggle EN/VI */
+function applyLang(l) {
+  document.documentElement.setAttribute('data-lang', l); document.documentElement.lang = l;
+  document.querySelectorAll('[data-ph-en]').forEach(function (e) { e.placeholder = e.getAttribute('data-ph-' + l) || e.placeholder; });
+  document.dispatchEvent(new Event('langchange'));
+}
+function toggleLang() {
+  var l = document.documentElement.getAttribute('data-lang') === 'vi' ? 'en' : 'vi';
+  localStorage.setItem('lang', l); applyLang(l);
+}
+document.addEventListener('DOMContentLoaded', function () { applyLang(document.documentElement.getAttribute('data-lang') || 'en'); });
 document.documentElement.classList.add('js');
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -62,7 +73,9 @@ function copyBib(btn) {
 (function () {
   var el = document.getElementById('typed');
   if (!el) return;
-  var words = (el.getAttribute('data-words') || '').split('|').filter(Boolean);
+  function getWords() { var v = document.documentElement.getAttribute('data-lang') === 'vi' && el.getAttribute('data-words-vi'); return ((v || el.getAttribute('data-words')) || '').split('|').filter(Boolean); }
+  var words = getWords();
+  document.addEventListener('langchange', function () { words = getWords(); wi = 0; ci = (words[0] || '').length; del = true; el.textContent = words[0] || ''; });
   if (words.length < 2 || reduceMotion) return;
   var wi = 0, ci = words[0].length, del = true;
   function tick() {

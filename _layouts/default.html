@@ -1,6 +1,6 @@
 {%- assign p = site.data.profile -%}
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: 'en' }}">
+<html lang="{{ site.default_lang | default: 'en' }}" data-lang="{{ site.default_lang | default: 'en' }}">
 <head>
   <!-- Google tag (GTM-PX9S2MKB) -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PX9S2MKB"></script>
@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <script>
     (function () {
+      var l = localStorage.getItem('lang') || '{{ site.default_lang | default: "en" }}';
+      document.documentElement.setAttribute('data-lang', l); document.documentElement.lang = l;
       var t = localStorage.getItem('theme');
       if (!t) t = 'dark';
       document.documentElement.setAttribute('data-theme', t);
@@ -37,9 +39,9 @@
   {% else %}
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">{{ p.name }}</p>
-      <h1 class="page-title"><span class="grad-text">{{ page.title }}</span></h1>
-      {% if page.description %}<p class="page-desc">{{ page.description }}</p>{% endif %}
+      <p class="eyebrow">{% include tf.html o=p f="name" %}</p>
+      <h1 class="page-title"><span class="grad-text"><span class="l-en">{{ page.title }}</span><span class="l-vi">{{ page.title_vi | default: page.title }}</span></span></h1>
+      {% if page.description %}<p class="page-desc"><span class="l-en">{{ page.description }}</span><span class="l-vi">{{ page.description_vi | default: page.description }}</span></p>{% endif %}
     </div>
   </section>
   <main class="container page-main">

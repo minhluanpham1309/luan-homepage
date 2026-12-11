@@ -1,0 +1,40 @@
+nav_about: {en: "About", vi: "Giới thiệu"}
+nav_publications: {en: "Publications", vi: "Công bố"}
+nav_projects: {en: "Projects", vi: "Dự án"}
+nav_cv: {en: "CV", vi: "Lý lịch"}
+nav_news: {en: "News", vi: "Tin tức"}
+btn_publications: {en: "Publications", vi: "Công bố khoa học"}
+btn_view_cv: {en: "View CV", vi: "Xem lý lịch"}
+btn_download_cv: {en: "Download CV", vi: "Tải lý lịch"}
+btn_contact: {en: "Contact", vi: "Liên hệ"}
+stat_pubs: {en: "Publications", vi: "Công bố"}
+stat_projects: {en: "Research projects", vi: "Dự án nghiên cứu"}
+stat_areas: {en: "Research areas", vi: "Hướng nghiên cứu"}
+stat_news: {en: "News updates", vi: "Tin cập nhật"}
+sec_about: {en: "About me", vi: "Giới thiệu"}
+sec_interests: {en: "Research interests", vi: "Hướng nghiên cứu"}
+sec_news: {en: "Latest news", vi: "Tin mới"}
+sec_selected: {en: "Selected publications", vi: "Công bố tiêu biểu"}
+sec_featured: {en: "Featured projects", vi: "Dự án nổi bật"}
+all_news: {en: "All news", vi: "Tất cả tin"}
+all_pubs: {en: "All publications", vi: "Tất cả công bố"}
+all_projects: {en: "All projects", vi: "Tất cả dự án"}
+cv_education: {en: "Education", vi: "Quá trình đào tạo"}
+cv_experience: {en: "Experience", vi: "Kinh nghiệm làm việc"}
+cv_publications: {en: "Publications", vi: "Công bố khoa học"}
+cv_awards: {en: "Awards & Honors", vi: "Giải thưởng"}
+cv_service: {en: "Academic Service", vi: "Hoạt động học thuật"}
+cv_skills: {en: "Skills", vi: "Kỹ năng"}
+cv_download_pdf: {en: "Download PDF", vi: "Tải bản PDF"}
+pub_all: {en: "All", vi: "Tất cả"}
+pub_journal: {en: "Journal", vi: "Tạp chí"}
+pub_conference: {en: "Conference", vi: "Hội nghị"}
+pub_preprint: {en: "Preprint", vi: "Preprint"}
+pub_other: {en: "Other", vi: "Khác"}
+pub_none: {en: "No publications match.", vi: "Không có công bố nào phù hợp."}
+pub_abstract: {en: "Abstract", vi: "Tóm tắt"}
+proj_explore: {en: "Explore", vi: "Xem thêm"}
+footer_updated: {en: "Last updated", vi: "Cập nhật lần cuối"}
+notfound: {en: "Sorry, this page does not exist.", vi: "Xin lỗi, trang này không tồn tại."}
+back_home: {en: "Back to home", vi: "Về trang chủ"}
+search_ph: {en: "Search title, author, venue…", vi: "Tìm theo tên bài, tác giả, nơi đăng…"}

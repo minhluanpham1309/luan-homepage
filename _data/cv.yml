@@ -1,31 +1,48 @@
 education:
-  - degree: M.Sc. in Information Technology (in progress)
-    institution: Lac Hong University, Dong Nai
-    period: 2024 – present
-    details: "Thesis: Cross-lingual multimodal sentiment analysis for hotel and restaurant services. Advisors: Dr. Phuoc Tran, Dr. Binh Long Tran"
-  - degree: B.Sc. in Information Technology
-    institution: Lac Hong University, Dong Nai
-    period: 2015 – 2020
-    details: ""
+- degree: M.Sc. in Information Technology (in progress)
+  degree_vi: Thạc sĩ Công nghệ Thông tin (đang theo học)
+  institution: Lac Hong University, Dong Nai
+  institution_vi: Trường Đại học Lạc Hồng, Đồng Nai
+  period: 2024 – present
+  period_vi: 2024 – nay
+  details: 'Thesis: Cross-lingual multimodal sentiment analysis for hotel and restaurant services. Advisors: Dr. Phuoc Tran, Dr. Binh Long Tran'
+  details_vi: 'Đề tài luận văn: Phân tích cảm xúc đa phương thức xuyên ngôn ngữ cho dịch vụ khách sạn và nhà hàng. Người hướng dẫn: TS. Trần Thanh Phước, TS. Trần Bình Long'
+- degree: B.Sc. in Information Technology
+  degree_vi: Cử nhân Công nghệ Thông tin
+  institution: Lac Hong University, Dong Nai
+  institution_vi: Trường Đại học Lạc Hồng, Đồng Nai
+  period: 2015 – 2020
+  details: ''
 experience:
-  - title: Senior Software Engineer
-    organization: Faber Vietnam Co., Ltd.
-    period: 2020 – present
-    details: "Backend development in Java with MySQL and Redis; cloud infrastructure on AWS provisioned with Terraform; CI/CD pipelines and source control on GitHub."
-  - title: Software Developer
-    organization: Vietnam General Software Bank Co., Ltd.
-    period: 2019 – 2020
-    details: ""
+- title: Senior Software Engineer
+  organization: Faber Vietnam Co., Ltd.
+  period: 2020 – present
+  period_vi: 2020 – nay
+  details: Backend development in Java with MySQL and Redis; cloud infrastructure on AWS provisioned with Terraform; CI/CD pipelines and source control on GitHub.
+  details_vi: Phát triển backend bằng Java với MySQL và Redis; hạ tầng cloud trên AWS dựng bằng Terraform; CI/CD và quản lý mã nguồn trên GitHub.
+- title: Software Developer
+  title_vi: Lập trình viên
+  organization: Vietnam General Software Bank Co., Ltd.
+  period: 2019 – 2020
+  details: ''
 awards: []
 service:
-  - text: "Reviewer: ICCIES 2027 (International Conference on Computational Intelligence in Engineering Science)"
-  - text: "Reviewer: IEEE Access"
+- text: 'Reviewer: ICCIES 2027 (International Conference on Computational Intelligence in Engineering Science)'
+  text_vi: 'Phản biện: ICCIES 2027 (International Conference on Computational Intelligence in Engineering Science)'
+- text: 'Reviewer: IEEE Access'
+  text_vi: 'Phản biện: IEEE Access'
 skills:
-  - category: Programming
-    items: Python, PyTorch, Hugging Face Transformers, LaTeX
-  - category: Software engineering
-    items: Java, MySQL, Redis, AWS, Terraform (Infrastructure as Code), CI/CD, GitHub, Git
-  - category: Research methods
-    items: Dataset construction, LLM-assisted annotation, inter-annotator agreement, statistical significance testing
-  - category: Languages
-    items: Vietnamese (native), English
+- category: Programming
+  category_vi: Lập trình
+  items: Python, PyTorch, Hugging Face Transformers, LaTeX
+- category: Software engineering
+  category_vi: Kỹ thuật phần mềm
+  items: Java, MySQL, Redis, AWS, Terraform (Infrastructure as Code), CI/CD, GitHub, Git
+- category: Research methods
+  category_vi: Phương pháp nghiên cứu
+  items: Dataset construction, LLM-assisted annotation, inter-annotator agreement, statistical significance testing
+  items_vi: Xây dựng dataset, Gán nhãn có hỗ trợ của LLM, Đo độ đồng thuận giữa người gán nhãn, Kiểm định ý nghĩa thống kê
+- category: Languages
+  category_vi: Ngôn ngữ
+  items: Vietnamese (native), English
+  items_vi: Tiếng Việt (bản ngữ), Tiếng Anh

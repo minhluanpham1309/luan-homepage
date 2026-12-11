@@ -27,16 +27,22 @@ collections:
         file: _data/profile.yml
         fields:
           - { name: name, label: Họ tên hiển thị, widget: string }
+          - { name: name_vi, label: "Họ tên hiển thị (tiếng Việt)", widget: string, required: false }
           - { name: highlight_name, label: "Tên in đậm trong danh sách tác giả (đúng như cách viết trong bài báo, ví dụ: L. M. Pham)", widget: string, required: false }
           - { name: position, label: Chức danh, widget: string, required: false }
+          - { name: position_vi, label: "Chức danh (tiếng Việt)", widget: string, required: false }
           - { name: affiliation, label: Cơ quan, widget: string, required: false }
+          - { name: affiliation_vi, label: "Cơ quan (tiếng Việt)", widget: string, required: false }
           - { name: affiliation_url, label: Link cơ quan, widget: string, required: false }
           - { name: email, label: Email công khai, widget: string, required: false }
           - { name: location, label: Địa điểm, widget: string, required: false }
+          - { name: location_vi, label: "Địa điểm (tiếng Việt)", widget: string, required: false }
           - { name: photo, label: Ảnh đại diện, widget: image, required: false }
           - { name: cv_pdf, label: File CV (PDF), widget: file, required: false }
           - { name: bio, label: Giới thiệu (Markdown), widget: markdown }
+          - { name: bio_vi, label: "Giới thiệu (Markdown) (tiếng Việt)", widget: markdown, required: false }
           - { name: interests, label: Hướng nghiên cứu, widget: list, field: { name: interest, label: Hướng, widget: string } }
+          - { name: interests_vi, label: "Hướng nghiên cứu (tiếng Việt, cùng thứ tự)", widget: list, required: false, field: { name: interest, label: Hướng, widget: string } }
           - name: links
             label: Liên kết
             widget: object
@@ -95,13 +101,18 @@ collections:
             summary: "{{fields.period}} · {{fields.title}}"
             fields:
               - { name: title, label: Tên dự án, widget: string }
+              - { name: title_vi, label: "Tên dự án (tiếng Việt)", widget: string, required: false }
               - { name: period, label: Thời gian, widget: string, required: false }
+              - { name: period_vi, label: "Thời gian (tiếng Việt)", widget: string, required: false }
               - { name: role, label: Vai trò, widget: string, required: false }
+              - { name: role_vi, label: "Vai trò (tiếng Việt)", widget: string, required: false }
               - { name: funding, label: Tài trợ, widget: string, required: false }
+              - { name: funding_vi, label: "Tài trợ (tiếng Việt)", widget: string, required: false }
               - { name: image, label: Ảnh minh hoạ, widget: image, required: false }
               - { name: icon, label: "Icon khi không có ảnh (Font Awesome, ví dụ: fa-solid fa-robot)", widget: string, required: false }
               - { name: url, label: Link, widget: string, required: false }
               - { name: summary, label: Mô tả (Markdown), widget: markdown, required: false }
+              - { name: summary_vi, label: "Mô tả (Markdown) (tiếng Việt)", widget: markdown, required: false }
 
       # ---------- Tin tức ----------
       - name: news
@@ -117,6 +128,7 @@ collections:
             fields:
               - { name: date, label: Ngày, widget: datetime, time_format: false, format: YYYY-MM-DD }
               - { name: text, label: Nội dung (Markdown), widget: string }
+              - { name: text_vi, label: "Nội dung (Markdown) (tiếng Việt)", widget: string, required: false }
 
       # ---------- CV ----------
       - name: cv
@@ -129,18 +141,26 @@ collections:
             summary: "{{fields.period}} · {{fields.degree}}"
             fields:
               - { name: degree, label: Bằng cấp, widget: string }
+              - { name: degree_vi, label: "Bằng cấp (tiếng Việt)", widget: string, required: false }
               - { name: institution, label: Trường, widget: string }
+              - { name: institution_vi, label: "Trường (tiếng Việt)", widget: string, required: false }
               - { name: period, label: Thời gian, widget: string }
+              - { name: period_vi, label: "Thời gian (tiếng Việt)", widget: string, required: false }
               - { name: details, label: Chi tiết, widget: string, required: false }
+              - { name: details_vi, label: "Chi tiết (tiếng Việt)", widget: string, required: false }
           - name: experience
             label: Kinh nghiệm
             widget: list
             summary: "{{fields.period}} · {{fields.title}}"
             fields:
               - { name: title, label: Vị trí, widget: string }
+              - { name: title_vi, label: "Vị trí (tiếng Việt)", widget: string, required: false }
               - { name: organization, label: Đơn vị, widget: string }
+              - { name: organization_vi, label: "Đơn vị (tiếng Việt)", widget: string, required: false }
               - { name: period, label: Thời gian, widget: string }
+              - { name: period_vi, label: "Thời gian (tiếng Việt)", widget: string, required: false }
               - { name: details, label: Chi tiết, widget: text, required: false }
+              - { name: details_vi, label: "Chi tiết (tiếng Việt)", widget: text, required: false }
           - name: awards
             label: Giải thưởng
             widget: list
@@ -148,14 +168,18 @@ collections:
             fields:
               - { name: year, label: Năm, widget: string }
               - { name: title, label: Giải thưởng, widget: string }
+              - { name: title_vi, label: "Giải thưởng (tiếng Việt)", widget: string, required: false }
           - name: service
             label: Hoạt động học thuật (phản biện, ban chương trình...)
             widget: list
             fields:
               - { name: text, label: Nội dung, widget: string }
+              - { name: text_vi, label: "Nội dung (tiếng Việt)", widget: string, required: false }
           - name: skills
             label: Kỹ năng
             widget: list
             fields:
               - { name: category, label: Nhóm, widget: string }
+              - { name: category_vi, label: "Nhóm (tiếng Việt)", widget: string, required: false }
               - { name: items, label: Chi tiết, widget: string }
+              - { name: items_vi, label: "Chi tiết (tiếng Việt)", widget: string, required: false }

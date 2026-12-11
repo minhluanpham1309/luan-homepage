@@ -331,3 +331,9 @@ pre code { background: none; padding: 0; border: 0; }
 /* publication status pill */
 .pub-status { display:inline-block; margin-left:8px; padding:1px 8px; font-size:.72rem; font-family:'JetBrains Mono',monospace; font-style:normal; border-radius:4px; background:rgba(20,184,166,.15); color:#14b8a6; border:1px solid rgba(20,184,166,.4); vertical-align:middle; }
 .pub-status.is-review { background:rgba(245,158,11,.12); color:#f59e0b; border-color:rgba(245,158,11,.4); }
+
+/* ===== bilingual EN/VI ===== */
+html[data-lang="en"] .l-vi, html[data-lang="vi"] .l-en { display: none !important; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--glass); cursor: pointer; font: inherit; font-size: .75rem; color: var(--muted); }
+.lang-toggle b { padding: 4px 8px; border-radius: 999px; font-weight: 700; letter-spacing: .04em; transition: background .2s, color .2s; }
+html[data-lang="en"] .lang-toggle .lt-en, html[data-lang="vi"] .lang-toggle .lt-vi { background: var(--grad); color: #fff; }

@@ -4,10 +4,10 @@
     {% if pr.image and pr.image != "" %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}">{% else %}{% assign icons = "fa-solid fa-brain,fa-solid fa-database,fa-solid fa-diagram-project,fa-solid fa-comments,fa-solid fa-flask,fa-solid fa-layer-group" | split: "," %}{% assign ii = include.i | minus: 1 | modulo: 6 %}<span class="proj-icon"><i class="{% if pr.icon and pr.icon != "" %}{{ pr.icon }}{% else %}{{ icons[ii] }}{% endif %}"></i></span>{% endif %}
   </div>
   <div class="proj-body">
-    <h3>{% if pr.url and pr.url != "" %}<a href="{{ pr.url }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
-    {% capture meta %}{% if pr.period and pr.period != "" %}<span><i class="fa-regular fa-calendar"></i> {{ pr.period }}</span>{% endif %}{% if pr.role and pr.role != "" %}<span><i class="fa-solid fa-user-tag"></i> {{ pr.role }}</span>{% endif %}{% if pr.funding and pr.funding != "" %}<span><i class="fa-solid fa-hand-holding-dollar"></i> {{ pr.funding }}</span>{% endif %}{% endcapture %}
+    <h3>{% if pr.url and pr.url != "" %}<a href="{{ pr.url }}">{% include tf.html o=pr f="title" %}</a>{% else %}{% include tf.html o=pr f="title" %}{% endif %}</h3>
+    {% capture meta %}{% if pr.period and pr.period != "" %}<span><i class="fa-regular fa-calendar"></i> {% include tf.html o=pr f="period" %}</span>{% endif %}{% if pr.role and pr.role != "" %}<span><i class="fa-solid fa-user-tag"></i> {% include tf.html o=pr f="role" %}</span>{% endif %}{% if pr.funding and pr.funding != "" %}<span><i class="fa-solid fa-hand-holding-dollar"></i> {% include tf.html o=pr f="funding" %}</span>{% endif %}{% endcapture %}
     {% if meta != "" %}<p class="proj-meta">{{ meta }}</p>{% endif %}
-    <div class="proj-sum">{{ pr.summary | markdownify }}</div>
-    {% if pr.url and pr.url != "" %}<a class="proj-link" href="{{ pr.url }}">Explore <i class="fa-solid fa-arrow-right"></i></a>{% endif %}
+    <div class="proj-sum">{% include tf.html o=pr f="summary" md=true %}</div>
+    {% if pr.url and pr.url != "" %}<a class="proj-link" href="{{ pr.url }}">{% include t.html k="proj_explore" %} <i class="fa-solid fa-arrow-right"></i></a>{% endif %}
   </div>
 </article>

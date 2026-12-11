@@ -1,0 +1,4 @@
+{%- assign _en = include.o[include.f] -%}{%- capture _fk -%}{{ include.f }}_vi{%- endcapture -%}{%- assign _vi = include.o[_fk] | default: _en -%}
+{%- if include.md -%}<div class="l-en">{{ _en | markdownify }}</div><div class="l-vi">{{ _vi | markdownify }}</div>
+{%- elsif include.mdi -%}<span class="l-en">{{ _en | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span><span class="l-vi">{{ _vi | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>
+{%- else -%}<span class="l-en">{{ _en }}</span><span class="l-vi">{{ _vi }}</span>{%- endif -%}

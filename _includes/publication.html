@@ -8,10 +8,10 @@
   </div>
   <div class="pub-body">
     <div class="pub-title">{% if pub.url and pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</div>
-    <div class="pub-authors">{% if hl and hl != "" %}{{ pub.authors | replace: hl, '<strong>HLNAME</strong>' | replace: 'HLNAME', hl }}{% else %}{{ pub.authors }}{% endif %}</div>
-    <div class="pub-venue"><i class="fa-solid fa-building-columns"></i> <em>{{ pub.venue }}</em>{% if pub.status and pub.status != "" %}{% assign st = pub.status | downcase %} <span class="pub-status{% if st contains 'review' or st contains 'submitted' %} is-review{% endif %}">{{ pub.status }}</span>{% endif %}</div>
+    <div class="pub-authors">{% assign au = pub.authors %}{% if hl and hl != "" %}{% assign hls = hl | split: "|" %}{% for h in hls %}{% assign hs = h | strip %}{% if hs != "" %}{% assign au = au | replace: hs, '<strong>HLNAME</strong>' | replace: 'HLNAME', hs %}{% endif %}{% endfor %}{% endif %}{{ au }}</div>
+    <div class="pub-venue"><i class="fa-solid fa-building-columns"></i> <em>{{ pub.venue }}</em>{% if pub.status and pub.status != "" %}{% assign st = pub.status | downcase %} <span class="pub-status{% if st contains 'review' or st contains 'submitted' %} is-review{% endif %}">{% include status.html s=pub.status %}</span>{% endif %}</div>
     <div class="pub-links">
-      {% if pub.abstract and pub.abstract != "" %}<button class="btn-sm" onclick="togglePanel(this,'abs-{{ uid }}')"><i class="fa-solid fa-align-left"></i> Abstract</button>{% endif %}
+      {% if pub.abstract and pub.abstract != "" %}<button class="btn-sm" onclick="togglePanel(this,'abs-{{ uid }}')"><i class="fa-solid fa-align-left"></i> {% include t.html k="pub_abstract" %}</button>{% endif %}
       {% if pub.bibtex and pub.bibtex != "" %}<button class="btn-sm" onclick="togglePanel(this,'bib-{{ uid }}')"><i class="fa-solid fa-quote-right"></i> BibTeX</button>{% endif %}
       {% if pub.pdf and pub.pdf != "" %}<a class="btn-sm" href="{{ pub.pdf | relative_url }}"><i class="fa-solid fa-file-pdf"></i> PDF</a>{% endif %}
       {% if pub.doi and pub.doi != "" %}<a class="btn-sm" href="https://doi.org/{{ pub.doi }}"><i class="ai ai-doi"></i> DOI</a>{% endif %}

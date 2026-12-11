@@ -2,10 +2,10 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <div>
-      <strong>{{ p.name }}</strong>
-      <p class="muted">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} · {{ p.affiliation }}{% endif %}</p>
+      <strong>{% include tf.html o=p f="name" %}</strong>
+      <p class="muted">{% include tf.html o=p f="position" %}{% if p.affiliation and p.affiliation != "" %} · {% include tf.html o=p f="affiliation" %}{% endif %}</p>
     </div>
     {% include social.html %}
   </div>
-  <div class="container footer-bottom muted">© {{ site.time | date: "%Y" }} {{ p.name }} · Last updated {{ site.time | date: "%B %-d, %Y" }}</div>
+  <div class="container footer-bottom muted">© {{ site.time | date: "%Y" }} {{ p.name }} · {% include t.html k="footer_updated" %} <span class="l-en">{{ site.time | date: "%B %-d, %Y" }}</span><span class="l-vi">{{ site.time | date: "%d/%m/%Y" }}</span></div>
 </footer>

@@ -1,12 +1,16 @@
 name: Luan Pham
+name_vi: Phạm Minh Luân
 highlight_name: Minh-Luan Pham
 position: M.Sc. Student in Information Technology
+position_vi: Học viên Cao học ngành Công nghệ Thông tin
 affiliation: Lac Hong University
+affiliation_vi: Trường Đại học Lạc Hồng
 affiliation_url: https://lhu.edu.vn
 email: 925000108@lachong.edu.vn
 location: Dong Nai, Vietnam
+location_vi: Đồng Nai, Việt Nam
 photo: /assets/img/luan.jpg
-cv_pdf: ""
+cv_pdf: ''
 bio: |
   I work on **natural language processing for Vietnamese and other low-resource languages**.
   My research covers sentiment and aspect-based sentiment analysis, multimodal sarcasm detection,
@@ -20,16 +24,35 @@ bio: |
   Java backends on AWS (MySQL, Redis) with infrastructure managed by Terraform and CI/CD on GitHub.
 
   I am open to collaborations on Vietnamese NLP resources and evaluation.
+bio_vi: |
+  Tôi nghiên cứu **xử lý ngôn ngữ tự nhiên (NLP) cho tiếng Việt và các ngôn ngữ ít tài nguyên**.
+  Các hướng chính gồm phân tích cảm xúc và phân tích cảm xúc theo khía cạnh (ABSA), phát hiện mỉa mai
+  đa phương thức, và hỏi đáp bằng retrieval-augmented generation kết hợp knowledge graph.
+
+  Điểm chung trong các công trình của tôi là đánh giá cẩn thận: xây dựng dataset có người kiểm tra lại,
+  đo chất lượng gán nhãn, và xem mức cải thiện có còn giữ được khi so sánh có kiểm soát và kiểm định
+  thống kê đầy đủ hay không.
+
+  Song song với nghiên cứu, tôi là **Senior Software Engineer tại Faber Vietnam**, phát triển backend Java
+  trên AWS (MySQL, Redis), quản lý hạ tầng bằng Terraform và CI/CD trên GitHub.
+
+  Tôi sẵn sàng hợp tác về tài nguyên dữ liệu và phương pháp đánh giá cho NLP tiếng Việt.
 interests:
-  - Vietnamese NLP
-  - Sentiment Analysis & ABSA
-  - Multimodal Sarcasm Detection
-  - Retrieval-Augmented Generation & Knowledge Graphs
-  - Dataset Construction & Annotation Quality
+- Vietnamese NLP
+- Sentiment Analysis & ABSA
+- Multimodal Sarcasm Detection
+- Retrieval-Augmented Generation & Knowledge Graphs
+- Dataset Construction & Annotation Quality
+interests_vi:
+- NLP tiếng Việt
+- Phân tích cảm xúc & ABSA
+- Phát hiện mỉa mai đa phương thức
+- RAG & Knowledge Graph
+- Xây dựng dataset & chất lượng gán nhãn
 links:
-  google_scholar: "https://scholar.google.com/citations?user=CGl4gY4AAAAJ"
-  orcid: "https://orcid.org/0009-0009-5509-9857"
+  google_scholar: https://scholar.google.com/citations?user=CGl4gY4AAAAJ
+  orcid: https://orcid.org/0009-0009-5509-9857
   github: https://github.com/minhluanpham1309
-  linkedin: "https://www.linkedin.com/in/ph%E1%BA%A1m-minh-luan-b92aa0167/"
-  researchgate: ""
-  twitter: ""
+  linkedin: https://www.linkedin.com/in/ph%E1%BA%A1m-minh-luan-b92aa0167/
+  researchgate: ''
+  twitter: ''

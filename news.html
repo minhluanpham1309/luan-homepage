@@ -1,12 +1,14 @@
 ---
 layout: page
 title: News
+title_vi: Tin tức
 permalink: /news/
 description: Updates on papers, talks and projects.
+description_vi: Cập nhật về bài báo, báo cáo và dự án.
 ---
 {% assign news = site.data.news.news | sort: "date" | reverse %}
 <ul class="news-list">
   {% for n in news %}
-  <li class="news-item reveal"><span class="news-date">{{ n.date | date: "%b %-d, %Y" }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+  <li class="news-item reveal"><span class="news-date"><span class="l-en">{{ n.date | date: "%b %-d, %Y" }}</span><span class="l-vi">{{ n.date | date: "%d/%m/%Y" }}</span></span><span class="news-text">{% include tf.html o=n f="text" mdi=true %}</span></li>
   {% endfor %}
 </ul>

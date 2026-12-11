@@ -12,19 +12,19 @@ title: About
     <div class="hero-text reveal">
       <div class="hero-id">
         <img class="avatar-sm" src="{{ p.photo | default: '/assets/img/profile.svg' | relative_url }}" alt="{{ p.name }}">
-        <span class="role-badge"><i class="fa-solid fa-language"></i> NLP Researcher</span>
+        <span class="role-badge"><i class="fa-solid fa-language"></i> <span class="l-en">NLP Researcher</span><span class="l-vi">Nhà nghiên cứu NLP</span></span>
       </div>
-      <p class="hello">&gt; hello_world: I'm</p>
-      <h1 class="hero-name"><span class="grad-text">{{ p.name }}</span></h1>
-      <p class="hero-role">{{ p.position }}{% if p.affiliation and p.affiliation != "" %} <span class="at">@</span> {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}</p>
-      <p class="hero-tagline">Teaching machines to <span class="hl">understand Vietnamese</span>: sentiment, sarcasm and knowledge-grounded question answering.</p>
+      <p class="hello"><span class="l-en">&gt; hello_world: I'm</span><span class="l-vi">&gt; xin_chao: Tôi là</span></p>
+      <h1 class="hero-name"><span class="grad-text">{% include tf.html o=p f="name" %}</span></h1>
+      <p class="hero-role">{% include tf.html o=p f="position" %}{% if p.affiliation and p.affiliation != "" %} <span class="at">@</span> {% if p.affiliation_url and p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}">{% include tf.html o=p f="affiliation" %}</a>{% else %}{% include tf.html o=p f="affiliation" %}{% endif %}{% endif %}</p>
+      <p class="hero-tagline"><span class="l-en">Teaching machines to <span class="hl">understand Vietnamese</span>: sentiment, sarcasm and knowledge-grounded question answering.</span><span class="l-vi">Giúp máy tính <span class="hl">hiểu tiếng Việt</span>: từ cảm xúc, mỉa mai đến hỏi đáp dựa trên tri thức.</span></p>
       {% if p.interests.size > 0 %}
-      <p class="typer"><span class="prompt">$</span> research --topic <span id="typed" data-words="{{ p.interests | join: '|' | escape }}">{{ p.interests[0] }}</span><span class="caret">▍</span></p>
+      <p class="typer"><span class="prompt">$</span> research --topic <span id="typed" data-words="{{ p.interests | join: '|' | escape }}" data-words-vi="{% if p.interests_vi.size > 0 %}{{ p.interests_vi | join: '|' | escape }}{% else %}{{ p.interests | join: '|' | escape }}{% endif %}">{{ p.interests[0] }}</span><span class="caret">▍</span></p>
       {% endif %}
       <div class="hero-cta">
-        <a class="btn btn-primary" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> Publications</a>
-        {% if p.cv_pdf and p.cv_pdf != "" %}<a class="btn btn-ghost" href="{{ p.cv_pdf | relative_url }}"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>{% else %}<a class="btn btn-ghost" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> View CV</a>{% endif %}
-        {% if p.email and p.email != "" %}<a class="btn btn-ghost" href="mailto:{{ p.email }}"><i class="fa-solid fa-paper-plane"></i> Contact</a>{% endif %}
+        <a class="btn btn-primary" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> {% include t.html k="btn_publications" %}</a>
+        {% if p.cv_pdf and p.cv_pdf != "" %}<a class="btn btn-ghost" href="{{ p.cv_pdf | relative_url }}"><i class="fa-solid fa-file-arrow-down"></i> {% include t.html k="btn_download_cv" %}</a>{% else %}<a class="btn btn-ghost" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> {% include t.html k="btn_view_cv" %}</a>{% endif %}
+        {% if p.email and p.email != "" %}<a class="btn btn-ghost" href="mailto:{{ p.email }}"><i class="fa-solid fa-paper-plane"></i> {% include t.html k="btn_contact" %}</a>{% endif %}
       </div>
       {% include social.html %}
     </div>
@@ -50,10 +50,10 @@ title: About
   </div>
 <div class="container">
     <div class="stats reveal">
-      <div class="stat"><span class="num" data-count="{{ allpubs.size }}">{{ allpubs.size }}</span><span class="lbl">Publications</span></div>
-      <div class="stat"><span class="num" data-count="{{ allprojects.size }}">{{ allprojects.size }}</span><span class="lbl">Research projects</span></div>
-      <div class="stat"><span class="num" data-count="{{ p.interests.size }}">{{ p.interests.size }}</span><span class="lbl">Research areas</span></div>
-      <div class="stat"><span class="num" data-count="{{ news.size }}">{{ news.size }}</span><span class="lbl">News updates</span></div>
+      <div class="stat"><span class="num" data-count="{{ allpubs.size }}">{{ allpubs.size }}</span><span class="lbl">{% include t.html k="stat_pubs" %}</span></div>
+      <div class="stat"><span class="num" data-count="{{ allprojects.size }}">{{ allprojects.size }}</span><span class="lbl">{% include t.html k="stat_projects" %}</span></div>
+      <div class="stat"><span class="num" data-count="{{ p.interests.size }}">{{ p.interests.size }}</span><span class="lbl">{% include t.html k="stat_areas" %}</span></div>
+      <div class="stat"><span class="num" data-count="{{ news.size }}">{{ news.size }}</span><span class="lbl">{% include t.html k="stat_news" %}</span></div>
     </div>
   </div>
 </section>
@@ -61,21 +61,21 @@ title: About
 <main class="container home-main">
   <section class="grid-2">
     <div class="card glass reveal">
-      <h2 class="h-sec"><i class="fa-solid fa-user-astronaut"></i> About me</h2>
-      <div class="bio">{{ p.bio | markdownify }}</div>
+      <h2 class="h-sec"><i class="fa-solid fa-user-astronaut"></i> {% include t.html k="sec_about" %}</h2>
+      <div class="bio">{% include tf.html o=p f="bio" md=true %}</div>
     </div>
     <div class="card glass reveal">
-      <h2 class="h-sec"><i class="fa-solid fa-flask"></i> Research interests</h2>
-      <ul class="interest-list">{% for i in p.interests %}<li><span class="dot"></span>{{ i }}</li>{% endfor %}</ul>
+      <h2 class="h-sec"><i class="fa-solid fa-flask"></i> {% include t.html k="sec_interests" %}</h2>
+      <ul class="interest-list">{% for i in p.interests %}<li><span class="dot"></span><span class="l-en">{{ i }}</span><span class="l-vi">{{ p.interests_vi[forloop.index0] | default: i }}</span></li>{% endfor %}</ul>
     </div>
   </section>
 
   {% if news.size > 0 %}
   <section class="reveal">
-    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-bolt"></i> Latest news</h2>{% if news.size > 4 %}<a href="{{ '/news/' | relative_url }}" class="more">All news <i class="fa-solid fa-arrow-right"></i></a>{% endif %}</div>
+    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-bolt"></i> {% include t.html k="sec_news" %}</h2>{% if news.size > 4 %}<a href="{{ '/news/' | relative_url }}" class="more">{% include t.html k="all_news" %} <i class="fa-solid fa-arrow-right"></i></a>{% endif %}</div>
     <ul class="news-list">
       {% for n in news limit: 4 %}
-      <li class="news-item"><span class="news-date">{{ n.date | date: "%b %-d, %Y" }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+      <li class="news-item"><span class="news-date"><span class="l-en">{{ n.date | date: "%b %-d, %Y" }}</span><span class="l-vi">{{ n.date | date: "%d/%m/%Y" }}</span></span><span class="news-text">{% include tf.html o=n f="text" mdi=true %}</span></li>
       {% endfor %}
     </ul>
   </section>
@@ -84,7 +84,7 @@ title: About
   {% assign selected = allpubs | where: "selected", true | sort: "year" | reverse %}
   {% if selected.size > 0 %}
   <section class="reveal">
-    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-star"></i> Selected publications</h2><a href="{{ '/publications/' | relative_url }}" class="more">All publications <i class="fa-solid fa-arrow-right"></i></a></div>
+    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-star"></i> {% include t.html k="sec_selected" %}</h2><a href="{{ '/publications/' | relative_url }}" class="more">{% include t.html k="all_pubs" %} <i class="fa-solid fa-arrow-right"></i></a></div>
     <ol class="pubs">
       {% for pub in selected %}{% capture sid %}sel{{ forloop.index }}{% endcapture %}{% include publication.html pub=pub uid=sid %}{% endfor %}
     </ol>
@@ -93,7 +93,7 @@ title: About
 
   {% if allprojects.size > 0 %}
   <section class="reveal">
-    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-diagram-project"></i> Featured projects</h2><a href="{{ '/projects/' | relative_url }}" class="more">All projects <i class="fa-solid fa-arrow-right"></i></a></div>
+    <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-diagram-project"></i> {% include t.html k="sec_featured" %}</h2><a href="{{ '/projects/' | relative_url }}" class="more">{% include t.html k="all_projects" %} <i class="fa-solid fa-arrow-right"></i></a></div>
     <div class="proj-grid">
       {% for pr in allprojects limit: 3 %}{% include project.html pr=pr i=forloop.index %}{% endfor %}
     </div>

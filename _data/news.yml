@@ -1,15 +1,22 @@
 news:
-  - date: 2026-08-28
-    text: "**ViSportSent** is now published in **IEEE Access** (vol. 14). [Read the paper](https://ieeexplore.ieee.org/document/11670317)."
-  - date: 2026-12-01
-    text: Our paper on cross-dataset POI recommendation was accepted in **IJICIC**; papers in **IASC** and **IAENG IJCS** are under review.
-  - date: 2026-12-10
-    text: My academic homepage is online.
-  - date: 2026-11-24
-    text: Served as a reviewer for **ICCIES 2027**.
-  - date: 2026-10-15
-    text: Our paper on question answering for primary-level informatics was accepted at **FAIR 2026**.
-  - date: 2026-09-15
-    text: "**VI-MSASar** was accepted at **EAI AICON 2026** (Springer LNICST)."
-  - date: 2026-08-15
-    text: "**ViSportSent** was accepted in **IEEE Access**."
+- date: 2026-08-28
+  text: '**ViSportSent** is now published in **IEEE Access** (vol. 14). [Read the paper](https://ieeexplore.ieee.org/document/11670317).'
+  text_vi: '**ViSportSent** đã được xuất bản trên **IEEE Access** (tập 14). [Đọc bài báo](https://ieeexplore.ieee.org/document/11670317).'
+- date: 2026-12-01
+  text: Our paper on cross-dataset POI recommendation was accepted in **IJICIC**; papers in **IASC** and **IAENG IJCS** are under review.
+  text_vi: Bài báo đánh giá các mô hình gợi ý POI trên nhiều dataset được chấp nhận tại **IJICIC**; các bài ở **IASC** và **IAENG IJCS** đang được phản biện.
+- date: 2026-12-10
+  text: My academic homepage is online.
+  text_vi: Trang cá nhân học thuật của tôi chính thức hoạt động.
+- date: 2026-11-24
+  text: Served as a reviewer for **ICCIES 2027**.
+  text_vi: Tham gia phản biện cho hội nghị **ICCIES 2027**.
+- date: 2026-10-15
+  text: Our paper on question answering for primary-level informatics was accepted at **FAIR 2026**.
+  text_vi: Bài báo về hệ thống hỏi đáp Tin học tiểu học được chấp nhận tại **FAIR 2026**.
+- date: 2026-09-15
+  text: '**VI-MSASar** was accepted at **EAI AICON 2026** (Springer LNICST).'
+  text_vi: '**VI-MSASar** được chấp nhận tại **EAI AICON 2026** (Springer LNICST).'
+- date: 2026-08-15
+  text: '**ViSportSent** was accepted in **IEEE Access**.'
+  text_vi: '**ViSportSent** được chấp nhận đăng trên **IEEE Access**.'

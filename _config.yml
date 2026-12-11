@@ -14,6 +14,7 @@ webmaster_verifications:
 url: "https://luan-homepage.vercel.app"
 baseurl: ""                          # để trống với repo USERNAME.github.io
 lang: en
+default_lang: en       # ngôn ngữ mặc định: en hoặc vi
 locale: en_US
 
 markdown: kramdown
