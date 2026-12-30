@@ -183,13 +183,13 @@ publications:
   url: ''
   abstract: ''
   bibtex: ''
-- title: 'Auditing Labels in LLM-Annotated Benchmarks: Label Noise and Design-Based Correction in Multilingual Sentiment Analysis'
+- title: 'Auditing Labels in Benchmarks Annotated by Large Language Models: Label Noise and Design-Based Correction in Multilingual Sentiment Analysis'
   authors: Minh-Luan Pham, Vy-Ha T. Huynh, Phuoc Tran
   venue: PLOS ONE
   venue_short: PLOS ONE
   year: 2026
   type: journal
-  status: Submitted (with editor)
+  status: Under review
   selected: false
   pdf: ''
   doi: ''
