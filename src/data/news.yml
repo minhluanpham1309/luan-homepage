@@ -1,4 +1,7 @@
 news:
+- date: 2026-10-08
+  text: 'Our FAIR 2026 paper on question answering for primary-level informatics (**ITSchool-V1.0** dataset) is now published in the proceedings on **IEEE Xplore**. [Read the paper](https://ieeexplore.ieee.org/document/11826102).'
+  text_vi: 'Bài báo FAIR 2026 về hệ thống hỏi đáp Tin học tiểu học (dataset **ITSchool-V1.0**) đã được xuất bản trong kỷ yếu trên **IEEE Xplore**. [Đọc bài báo](https://ieeexplore.ieee.org/document/11826102).'
 - date: 2026-12-28
   text: 'Our paper on under-annotation and domain shift in multilingual hospitality reviews is now published in **Intelligent Automation & Soft Computing** (Online First). [Read the paper](https://doi.org/10.32604/iasc.2026.094513).'
   text_vi: 'Bài báo về under-annotation và domain shift trong phân loại đa nhãn đánh giá khách sạn, nhà hàng đa ngôn ngữ đã được xuất bản trên **Intelligent Automation & Soft Computing** (Online First). [Đọc bài báo](https://doi.org/10.32604/iasc.2026.094513).'

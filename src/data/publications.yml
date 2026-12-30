@@ -85,20 +85,48 @@ publications:
       publisher={Tech Science Press},
       doi={10.32604/iasc.2026.094513}
     }
-- title: Developing an Automatic Question Answering System for Primary-Level Informatics Based on Transformer Models
-  authors: Thom Nguyen, Minh-Luan Pham, Vy-Ha T. Huynh, Phuong Tran, Phuoc Tran
-  venue: FAIR 2026
+- title: Developing an Automatic Question Answering System for Primary-Level Informatics Using Transformer Models
+  authors: Thom Nguyen, Phuoc Tran, Phuong Tran, Minh-Luan Pham, Vy-Ha T. Huynh
+  venue: 2026 19th National Conference on Fundamental and Applied IT Research (FAIR), pp. 115–121
   venue_short: FAIR 2026
   year: 2026
   type: conference
-  status: Accepted
+  status: Published
   selected: false
   pdf: ''
-  doi: ''
+  doi: 10.1109/FAIR71071.2026.11826102
   code: ''
-  url: ''
-  abstract: ''
-  bibtex: ''
+  url: https://ieeexplore.ieee.org/document/11826102
+  abstract: |
+    Transformer-based automatic question answering (QA) systems have the potential to help students look
+    up and access knowledge directly from textbooks. For primary education, generated answers must be
+    accurate, concise, clear, and appropriate to students' cognitive level, vocabulary, and curricular
+    content. However, language models pretrained on general-domain corpora are not specifically
+    optimized for the linguistic characteristics and knowledge represented in primary-level Informatics
+    textbooks; moreover, Vietnamese QA datasets tailored to this domain remain limited. This paper
+    constructs the ITSchool-V1.0 dataset from Informatics textbooks for Grades 3–5, comprising 10,961
+    question–answer pairs after data cleaning, and uses it to benchmark six Transformer models under two
+    paradigms given a reference context: extractive QA, using PhoBERT, XLM-RoBERTa, and mBERT, and
+    generative QA, using ViT5, BARTpho, and GPT. The data is split by context group to reduce leakage
+    between the training and test sets. On a test set of 1,073 samples, PhoBERT achieves the best
+    performance among the extractive models, with an EM of 72.32 and F1 of 84.40, while ViT5 leads the
+    generative models with a BLEU of 77.61 and ROUGE-L of 85.50. McNemar's test shows that both PhoBERT
+    and XLM-RoBERTa significantly outperform mBERT (p < 0.001), while the difference between PhoBERT and
+    XLM-RoBERTa is not statistically significant; likewise, the Wilcoxon signed-rank test does not
+    separate ViT5 from BARTpho. An end-to-end system architecture with question analysis, retrieval, and
+    re-ranking is also outlined as a design proposal; these components are not evaluated in this study.
+    ITSchool-V1.0 provides a data resource for research on, and evaluation of, QA models in the
+    Vietnamese educational domain.
+  bibtex: |
+    @inproceedings{nguyen2026itschool,
+      title={Developing an Automatic Question Answering System for Primary-Level Informatics Using Transformer Models},
+      author={Nguyen, Thom Thi and Tran, Phuoc Thanh and Tran, Phuong Thanh and Pham, Minh-Luan and Huynh, Vy-Ha Thi},
+      booktitle={2026 19th National Conference on Fundamental and Applied IT Research (FAIR)},
+      pages={115--121},
+      year={2026},
+      address={Ho Chi Minh City, Vietnam},
+      doi={10.1109/FAIR71071.2026.11826102}
+    }
 - title: Cross-Dataset Evaluation of Collaborative Filtering and Graph-Based Models for POI Recommendation
   authors: Vy-Ha T. Huynh, Minh-Luan Pham, Phuong Tran, Phuoc Tran
   venue: International Journal of Innovative Computing, Information and Control (IJICIC)
