@@ -1,0 +1,9 @@
+---
+// Danh sách tác giả, in đậm các tên khai báo ở highlight_name (ngăn cách bằng "|")
+import { profile } from '../lib/data';
+interface Props { authors: string }
+const names = (profile.highlight_name ?? '').split('|').map((n) => n.trim()).filter(Boolean);
+const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const parts = names.length ? Astro.props.authors.split(new RegExp(`(${escaped.join('|')})`)) : [Astro.props.authors];
+---
+{parts.map((part) => (names.includes(part) ? <strong>{part}</strong> : part))}

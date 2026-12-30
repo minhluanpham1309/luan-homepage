@@ -1,0 +1,31 @@
+---
+import { site } from '../config';
+import { jsonForScript } from '../lib/text';
+interface Props { title: string; description?: string; canonical: string; isHome: boolean }
+const { title, description = site.description, canonical, isHome } = Astro.props;
+const author = site.author ? { '@type': 'Person', name: site.author } : undefined;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': isHome ? 'WebSite' : 'WebPage',
+  author,
+  description,
+  headline: title,
+  name: isHome ? site.author || site.title : undefined,
+  sameAs: isHome && site.sameAs.length ? site.sameAs : undefined,
+  url: canonical,
+};
+---
+<meta name="generator" content={Astro.generator} />
+<meta property="og:title" content={title} />
+{site.author && <meta name="author" content={site.author} />}
+<meta property="og:locale" content={site.locale} />
+<meta name="description" content={description} />
+<meta name="twitter:description" property="og:description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={site.title} />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+{site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+<script is:inline type="application/ld+json" set:html={jsonForScript(schema)} />

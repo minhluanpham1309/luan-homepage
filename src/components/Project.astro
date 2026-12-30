@@ -1,0 +1,26 @@
+---
+import type { Project } from '../lib/data';
+import Bi from './Bi.astro';
+import T from './T.astro';
+interface Props { project: Project; index: number }
+const { project: pr, index } = Astro.props;
+const ICONS = ['fa-brain', 'fa-database', 'fa-diagram-project', 'fa-comments', 'fa-flask', 'fa-layer-group'];
+const icon = pr.icon || `fa-solid ${ICONS[index % ICONS.length]}`;
+---
+<article class="proj-card reveal">
+  <div class={`proj-cover g${(index + 1) % 4}`}>
+    {pr.image ? <img src={pr.image} alt={pr.title} /> : <span class="proj-icon"><i class={icon}></i></span>}
+  </div>
+  <div class="proj-body">
+    <h3>{pr.url ? <a href={pr.url}><Bi en={pr.title} vi={pr.title_vi} /></a> : <Bi en={pr.title} vi={pr.title_vi} />}</h3>
+    {(pr.period || pr.role || pr.funding) && (
+      <p class="proj-meta">
+        {pr.period && <span><i class="fa-regular fa-calendar"></i> <Bi en={pr.period} vi={pr.period_vi} /></span>}
+        {pr.role && <span><i class="fa-solid fa-user-tag"></i> <Bi en={pr.role} vi={pr.role_vi} /></span>}
+        {pr.funding && <span><i class="fa-solid fa-hand-holding-dollar"></i> <Bi en={pr.funding} vi={pr.funding_vi} /></span>}
+      </p>
+    )}
+    <div class="proj-sum"><Bi en={pr.summary} vi={pr.summary_vi} md="block" /></div>
+    {pr.url && <a class="proj-link" href={pr.url}><T k="proj_explore" /> <i class="fa-solid fa-arrow-right"></i></a>}
+  </div>
+</article>

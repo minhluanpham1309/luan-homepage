@@ -1,0 +1,6 @@
+---
+// Chữ chạy: main.js lần lượt gõ từng hướng nghiên cứu
+import { profile as p } from '../lib/data';
+const vi = p.interests_vi.length ? p.interests_vi : p.interests;
+---
+<span id="typed" data-words={p.interests.join('|')} data-words-vi={vi.join('|')}>{p.interests[0]}</span>

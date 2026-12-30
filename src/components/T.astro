@@ -1,0 +1,8 @@
+---
+// Chữ giao diện song ngữ, lấy theo khoá trong src/data/i18n.yml
+import { i18n } from '../lib/data';
+interface Props { k: string }
+const text = i18n[Astro.props.k];
+if (!text) throw new Error(`Thiếu khoá "${Astro.props.k}" trong src/data/i18n.yml`);
+---
+<span class="l-en">{text.en}</span><span class="l-vi">{text.vi}</span>

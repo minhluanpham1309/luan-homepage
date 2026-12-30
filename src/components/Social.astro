@@ -1,0 +1,15 @@
+---
+import { profile } from '../lib/data';
+const ICONS = [
+  ['google_scholar', 'Google Scholar', 'ai ai-google-scholar'],
+  ['orcid', 'ORCID', 'ai ai-orcid'],
+  ['researchgate', 'ResearchGate', 'ai ai-researchgate'],
+  ['github', 'GitHub', 'fa-brands fa-github'],
+  ['linkedin', 'LinkedIn', 'fa-brands fa-linkedin'],
+  ['twitter', 'X / Twitter', 'fa-brands fa-x-twitter'],
+];
+---
+<div class="social">
+  {profile.email && <a href={`mailto:${profile.email}`} title="Email"><i class="fa-solid fa-envelope"></i></a>}
+  {ICONS.map(([key, title, icon]) => profile.links[key] && <a href={profile.links[key]} title={title}><i class={icon}></i></a>)}
+</div>

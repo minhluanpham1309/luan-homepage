@@ -1,0 +1,19 @@
+---
+import { profile as p } from '../lib/data';
+import { formatDate } from '../lib/text';
+import Bi from './Bi.astro';
+import Social from './Social.astro';
+import T from './T.astro';
+const built = new Date().toISOString();
+const date = formatDate(built, true);
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong><Bi en={p.name} vi={p.name_vi} /></strong>
+      <p class="muted"><Bi en={p.position} vi={p.position_vi} />{p.affiliation && <> · <Bi en={p.affiliation} vi={p.affiliation_vi} /></>}</p>
+    </div>
+    <Social />
+  </div>
+  <div class="container footer-bottom muted">© {built.slice(0, 4)} {p.name} · <T k="footer_updated" /> <Bi en={date.en} vi={date.vi} /></div>
+</footer>

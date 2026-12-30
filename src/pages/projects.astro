@@ -1,0 +1,15 @@
+---
+import Project from '../components/Project.astro';
+import Page from '../layouts/Page.astro';
+import { projects } from '../lib/data';
+---
+<Page
+  title="Projects"
+  titleVi="Dự án"
+  description="Research projects, datasets and tools."
+  descriptionVi="Dự án nghiên cứu, dataset và công cụ."
+>
+  <div class="proj-grid">
+    {projects.map((project, index) => <Project project={project} index={index} />)}
+  </div>
+</Page>

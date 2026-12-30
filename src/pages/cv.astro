@@ -1,0 +1,63 @@
+---
+import Authors from '../components/Authors.astro';
+import Bi from '../components/Bi.astro';
+import CvSection from '../components/CvSection.astro';
+import T from '../components/T.astro';
+import Page from '../layouts/Page.astro';
+import { byYearDesc, cv, profile, publications } from '../lib/data';
+
+const pubs = byYearDesc(publications);
+const tags = (items?: string | null) => (items ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+---
+<Page
+  title="Curriculum Vitae"
+  titleVi="Lý lịch khoa học"
+  description="Education, experience, publications and service."
+  descriptionVi="Quá trình đào tạo, kinh nghiệm, công bố và hoạt động học thuật."
+>
+  {profile.cv_pdf && <p class="reveal"><a class="btn btn-primary" href={profile.cv_pdf}><i class="fa-solid fa-file-arrow-down"></i> <T k="cv_download_pdf" /></a></p>}
+
+  {cv.education.length > 0 && (
+    <CvSection icon="fa-graduation-cap" label="cv_education">
+      <ul class="timeline">{cv.education.map((e) => (
+        <li><span class="period"><Bi en={e.period} vi={e.period_vi} /></span><div class="tl-card"><strong><Bi en={e.degree} vi={e.degree_vi} /></strong><div><Bi en={e.institution} vi={e.institution_vi} /></div>{e.details && <div class="muted"><Bi en={e.details} vi={e.details_vi} md="block" /></div>}</div></li>
+      ))}</ul>
+    </CvSection>
+  )}
+
+  {cv.experience.length > 0 && (
+    <CvSection icon="fa-briefcase" label="cv_experience">
+      <ul class="timeline">{cv.experience.map((e) => (
+        <li><span class="period"><Bi en={e.period} vi={e.period_vi} /></span><div class="tl-card"><strong><Bi en={e.title} vi={e.title_vi} /></strong><div><Bi en={e.organization} vi={e.organization_vi} /></div>{e.details && <div class="muted"><Bi en={e.details} vi={e.details_vi} md="block" /></div>}</div></li>
+      ))}</ul>
+    </CvSection>
+  )}
+
+  {pubs.length > 0 && (
+    <CvSection icon="fa-book" label="cv_publications">
+      <ol class="cv-pubs">{pubs.map((pub) => (
+        <li><Authors authors={pub.authors} />. {pub.title}. <em>{pub.venue}</em>, {pub.year}.{pub.doi && <> <a href={`https://doi.org/${pub.doi}`}>doi:{pub.doi}</a></>}</li>
+      ))}</ol>
+    </CvSection>
+  )}
+
+  {cv.awards.length > 0 && (
+    <CvSection icon="fa-trophy" label="cv_awards">
+      <ul class="timeline">{cv.awards.map((a) => <li><span class="period">{a.year}</span><div class="tl-card"><Bi en={a.title} vi={a.title_vi} md="inline" /></div></li>)}</ul>
+    </CvSection>
+  )}
+
+  {cv.service.length > 0 && (
+    <CvSection icon="fa-hands-holding-circle" label="cv_service">
+      <ul class="plain-list">{cv.service.map((s) => <li><Bi en={s.text} vi={s.text_vi} md="inline" /></li>)}</ul>
+    </CvSection>
+  )}
+
+  {cv.skills.length > 0 && (
+    <CvSection icon="fa-screwdriver-wrench" label="cv_skills">
+      <div class="skills">{cv.skills.map((s) => (
+        <div class="skill card glass"><h4><Bi en={s.category} vi={s.category_vi} /></h4><div class="skill-tags l-en">{tags(s.items).map((t) => <span>{t}</span>)}</div><div class="skill-tags l-vi">{tags(s.items_vi || s.items).map((t) => <span>{t}</span>)}</div></div>
+      ))}</div>
+    </CvSection>
+  )}
+</Page>

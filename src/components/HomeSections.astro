@@ -1,0 +1,47 @@
+---
+// Phần thân trang chủ, dưới khối hero
+import { byYearDesc, news, profile as p, projects, publications } from '../lib/data';
+import Bi from './Bi.astro';
+import NewsList from './NewsList.astro';
+import Project from './Project.astro';
+import Publication from './Publication.astro';
+import T from './T.astro';
+const selected = byYearDesc(publications.filter((pub) => pub.selected === true));
+---
+<main class="container home-main">
+  <section class="grid-2">
+    <div class="card glass reveal">
+      <h2 class="h-sec"><i class="fa-solid fa-user-astronaut"></i> <T k="sec_about" /></h2>
+      <div class="bio"><Bi en={p.bio} vi={p.bio_vi} md="block" /></div>
+    </div>
+    <div class="card glass reveal">
+      <h2 class="h-sec"><i class="fa-solid fa-flask"></i> <T k="sec_interests" /></h2>
+      <ul class="interest-list">{p.interests.map((interest, i) => <li><span class="dot"></span><Bi en={interest} vi={p.interests_vi[i]} /></li>)}</ul>
+    </div>
+  </section>
+
+  {news.length > 0 && (
+    <section class="reveal">
+      <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-bolt"></i> <T k="sec_news" /></h2>{news.length > 4 && <a href="/news/" class="more"><T k="all_news" /> <i class="fa-solid fa-arrow-right"></i></a>}</div>
+      <NewsList items={news.slice(0, 4)} />
+    </section>
+  )}
+
+  {selected.length > 0 && (
+    <section class="reveal">
+      <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-star"></i> <T k="sec_selected" /></h2><a href="/publications/" class="more"><T k="all_pubs" /> <i class="fa-solid fa-arrow-right"></i></a></div>
+      <ol class="pubs">
+        {selected.map((pub, i) => <Publication pub={pub} uid={`sel${i + 1}`} />)}
+      </ol>
+    </section>
+  )}
+
+  {projects.length > 0 && (
+    <section class="reveal">
+      <div class="sec-head"><h2 class="h-sec"><i class="fa-solid fa-diagram-project"></i> <T k="sec_featured" /></h2><a href="/projects/" class="more"><T k="all_projects" /> <i class="fa-solid fa-arrow-right"></i></a></div>
+      <div class="proj-grid">
+        {projects.slice(0, 3).map((project, index) => <Project project={project} index={index} />)}
+      </div>
+    </section>
+  )}
+</main>

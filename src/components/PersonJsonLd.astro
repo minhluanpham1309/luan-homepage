@@ -1,0 +1,33 @@
+---
+// Dữ liệu có cấu trúc cho Google: thông tin cá nhân và (nếu cần) danh sách bài báo
+import { profile as p, publications } from '../lib/data';
+import { jsonForScript } from '../lib/text';
+interface Props { withPublications?: boolean }
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Minh-Luan Pham',
+  alternateName: ['Phạm Minh Luân', 'Pham Minh Luan', 'Luan Pham', p.name],
+  url: absolute('/'),
+  image: p.photo ? absolute(p.photo) : undefined,
+  jobTitle: p.position || undefined,
+  affiliation: p.affiliation
+    ? { '@type': 'CollegeOrUniversity', name: p.affiliation, url: p.affiliation_url || undefined }
+    : undefined,
+  email: p.email ? `mailto:${p.email}` : undefined,
+  knowsAbout: p.interests,
+  sameAs: Object.values(p.links).filter(Boolean),
+};
+const articles = publications.map((pub) => ({
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: pub.title,
+  author: pub.authors.split(', ').map((name) => ({ '@type': 'Person', name: name.trim() })),
+  datePublished: String(pub.year),
+  isPartOf: pub.venue,
+  sameAs: pub.doi ? `https://doi.org/${pub.doi}` : undefined,
+}));
+---
+<script is:inline type="application/ld+json" set:html={jsonForScript(person)} />
+{Astro.props.withPublications && <script is:inline type="application/ld+json" set:html={jsonForScript(articles)} />}

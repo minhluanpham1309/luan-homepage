@@ -1,0 +1,15 @@
+---
+import Bi from './Bi.astro';
+interface Props { status: string }
+const { status } = Astro.props;
+const VI: [string, string][] = [
+  ['Under review', 'Đang phản biện'],
+  ['Accepted', 'Đã chấp nhận'],
+  ['Published', 'Đã xuất bản'],
+  ['Submitted', 'Đã nộp'],
+  ['with editor', 'chờ biên tập viên'],
+  ['Round', 'vòng'],
+];
+const vi = VI.reduce((text, [from, to]) => text.replaceAll(from, to), status);
+---
+<span class:list={['pub-status', { 'is-review': /review|submitted/i.test(status) }]}><Bi en={status} vi={vi} /></span>

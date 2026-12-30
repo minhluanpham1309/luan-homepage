@@ -1,0 +1,11 @@
+---
+import { profile as p } from '../lib/data';
+import T from './T.astro';
+---
+<div class="hero-cta">
+  <a class="btn btn-primary" href="/publications/"><i class="fa-solid fa-book-open"></i> <T k="btn_publications" /></a>
+  {p.cv_pdf
+    ? <a class="btn btn-ghost" href={p.cv_pdf}><i class="fa-solid fa-file-arrow-down"></i> <T k="btn_download_cv" /></a>
+    : <a class="btn btn-ghost" href="/cv/"><i class="fa-solid fa-id-card"></i> <T k="btn_view_cv" /></a>}
+  {p.email && <a class="btn btn-ghost" href={`mailto:${p.email}`}><i class="fa-solid fa-paper-plane"></i> <T k="btn_contact" /></a>}
+</div>

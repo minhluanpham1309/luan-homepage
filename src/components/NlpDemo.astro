@@ -1,0 +1,22 @@
+---
+// Khung demo NLP ở trang chủ (minh hoạ). Ví dụ nằm trong src/data/demo.yml, main.js chạy hiệu ứng.
+import { demo } from '../lib/data';
+import { jsonForScript } from '../lib/text';
+---
+<div class="nlp-card" id="nlp-demo">
+  <div class="nlp-head">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="nlp-title">phobert_absa.predict()</span>
+    <span class="nlp-task" id="nlp-task">aspect_sentiment</span>
+  </div>
+  <div class="nlp-body">
+    <div class="nlp-line"><span class="k">&gt;&gt;&gt;</span> text = "<span id="nlp-text"></span><span class="caret">▍</span>"</div>
+    <div class="nlp-label"># tokenize → subwords</div>
+    <div class="nlp-tokens" id="nlp-tokens"></div>
+    <div class="nlp-label" id="nlp-attn-label"># self-attention</div>
+    <div class="nlp-label"># output</div>
+    <div class="nlp-out" id="nlp-out"></div>
+  </div>
+  <div class="nlp-foot"><span><i class="fa-solid fa-circle"></i> model ready</span><span>illustrative demo</span></div>
+</div>
+<script is:inline type="application/json" id="nlp-data" set:html={jsonForScript(demo)} />

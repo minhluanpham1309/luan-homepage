@@ -1,0 +1,20 @@
+---
+import { profile } from '../lib/data';
+import { NAV } from '../lib/nav';
+import Bi from './Bi.astro';
+import T from './T.astro';
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <nav class="container nav">
+    <a class="brand" href="/"><span class="brand-mark">{profile.name.slice(0, 1)}</span><Bi en={profile.name} vi={profile.name_vi} /></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links">
+      {NAV.map((item) => (
+        <li><a href={item.path} class:list={[{ active: current === item.path }]}><T k={item.label} /></a></li>
+      ))}
+      <li><button class="lang-toggle" aria-label="Switch language / Đổi ngôn ngữ" onclick="toggleLang()"><b class="lt-en">EN</b><b class="lt-vi">VI</b></button></li>
+      <li><button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></li>
+    </ul>
+  </nav>
+</header>

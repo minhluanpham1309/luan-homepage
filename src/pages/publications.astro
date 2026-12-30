@@ -1,0 +1,38 @@
+---
+import Publication from '../components/Publication.astro';
+import T from '../components/T.astro';
+import Page from '../layouts/Page.astro';
+import { byYearDesc, i18n, publications } from '../lib/data';
+
+const pubs = byYearDesc(publications).map((pub, i) => ({ pub, uid: i + 1 }));
+const years = [...new Set(pubs.map(({ pub }) => pub.year))];
+const types = ['journal', 'conference', 'preprint', 'other']
+  .map((type) => ({ type, count: publications.filter((p) => (p.type || 'other') === type).length }))
+  .filter(({ count }) => count > 0);
+const placeholder = i18n.search_ph;
+---
+<Page
+  title="Publications"
+  titleVi="Công bố khoa học"
+  description="Journal articles, conference papers and preprints."
+  descriptionVi="Bài báo tạp chí, hội nghị và preprint."
+>
+  <div class="toolbar reveal">
+    <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="pub-search" type="search" placeholder={placeholder.en} data-ph-en={placeholder.en} data-ph-vi={placeholder.vi} /></div>
+    <div class="filter">
+      <button class="chip active" data-filter="all"><T k="pub_all" /> <span>{pubs.length}</span></button>
+      {types.map(({ type, count }) => (
+        <button class="chip" data-filter={type}><T k={`pub_${type}`} /> <span>{count}</span></button>
+      ))}
+    </div>
+  </div>
+  {years.map((year) => (
+    <div class="year-group">
+      <h2 class="year"><span>{year}</span></h2>
+      <ol class="pubs">
+        {pubs.filter(({ pub }) => pub.year === year).map(({ pub, uid }) => <Publication pub={pub} uid={uid} />)}
+      </ol>
+    </div>
+  ))}
+  <p class="muted empty-msg" hidden={pubs.length > 0}><T k="pub_none" /></p>
+</Page>

@@ -1,0 +1,15 @@
+---
+import { news, profile, projects, publications } from '../lib/data';
+import T from './T.astro';
+const stats = [
+  { value: publications.length, label: 'stat_pubs' },
+  { value: projects.length, label: 'stat_projects' },
+  { value: profile.interests.length, label: 'stat_areas' },
+  { value: news.length, label: 'stat_news' },
+];
+---
+<div class="stats reveal">
+  {stats.map(({ value, label }) => (
+    <div class="stat"><span class="num" data-count={value}>{value}</span><span class="lbl"><T k={label} /></span></div>
+  ))}
+</div>

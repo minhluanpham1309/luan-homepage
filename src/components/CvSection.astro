@@ -1,0 +1,7 @@
+---
+import T from './T.astro';
+interface Props { icon: string; label: string }
+const { icon, label } = Astro.props;
+---
+<section class="cv-sec reveal"><h2 class="h-sec"><i class={`fa-solid ${icon}`}></i> <T k={label} /></h2>
+<slot /></section>

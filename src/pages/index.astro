@@ -1,0 +1,39 @@
+---
+import Bi from '../components/Bi.astro';
+import HeroActions from '../components/HeroActions.astro';
+import HeroRole from '../components/HeroRole.astro';
+import HomeSections from '../components/HomeSections.astro';
+import NlpDemo from '../components/NlpDemo.astro';
+import Social from '../components/Social.astro';
+import Stats from '../components/Stats.astro';
+import TypedInterests from '../components/TypedInterests.astro';
+import Base from '../layouts/Base.astro';
+import { profile as p } from '../lib/data';
+---
+<Base title="About">
+  <section class="hero">
+    <canvas id="hero-net" aria-hidden="true"></canvas>
+    <div class="container hero-inner">
+      <div class="hero-text reveal">
+        <div class="hero-id">
+          <img class="avatar-sm" src={p.photo || '/assets/img/profile.svg'} alt={p.name} />
+          <span class="role-badge"><i class="fa-solid fa-language"></i> <Bi en="NLP Researcher" vi="Nhà nghiên cứu NLP" /></span>
+        </div>
+        <p class="hello"><Bi en="> hello_world: I'm" vi="> xin_chao: Tôi là" /></p>
+        <h1 class="hero-name"><span class="grad-text"><Bi en={p.name} vi={p.name_vi} /></span></h1>
+        <HeroRole />
+        <p class="hero-tagline"><span class="l-en">Teaching machines to <span class="hl">understand Vietnamese</span>: sentiment, sarcasm and knowledge-grounded question answering.</span><span class="l-vi">Giúp máy tính <span class="hl">hiểu tiếng Việt</span>: từ cảm xúc, mỉa mai đến hỏi đáp dựa trên tri thức.</span></p>
+        {p.interests.length > 0 && <p class="typer"><span class="prompt">$</span> research --topic <TypedInterests /><span class="caret">▍</span></p>}
+        <HeroActions />
+        <Social />
+      </div>
+      <div class="hero-demo reveal">
+        <NlpDemo />
+      </div>
+    </div>
+    <div class="container">
+      <Stats />
+    </div>
+  </section>
+  <HomeSections />
+</Base>

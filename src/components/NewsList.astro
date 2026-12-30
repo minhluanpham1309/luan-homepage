@@ -1,0 +1,12 @@
+---
+import type { NewsItem } from '../lib/data';
+import { formatDate } from '../lib/text';
+import Bi from './Bi.astro';
+interface Props { items: NewsItem[]; reveal?: boolean }
+const { items, reveal = false } = Astro.props;
+---
+<ul class="news-list">
+  {items.map((n) => (
+    <li class:list={['news-item', { reveal }]}><span class="news-date"><Bi {...formatDate(n.date)} /></span><span class="news-text"><Bi en={n.text} vi={n.text_vi} md="inline" /></span></li>
+  ))}
+</ul>

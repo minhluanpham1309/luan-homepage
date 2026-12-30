@@ -1,0 +1,31 @@
+---
+import type { Publication } from '../lib/data';
+import { markdown } from '../lib/text';
+import Authors from './Authors.astro';
+import Status from './Status.astro';
+import T from './T.astro';
+interface Props { pub: Publication; uid: string | number }
+const { pub, uid } = Astro.props;
+const type = pub.type || 'other';
+const search = [pub.title, pub.authors, pub.venue].join(' ').toLowerCase();
+---
+<li class="pub reveal" data-type={type} data-search={search}>
+  <div class="pub-side">
+    {pub.venue_short && <span class={`badge badge-${type}`}>{pub.venue_short}</span>}
+    <span class="pub-year">{pub.year}</span>
+  </div>
+  <div class="pub-body">
+    <div class="pub-title">{pub.url ? <a href={pub.url}>{pub.title}</a> : pub.title}</div>
+    <div class="pub-authors"><Authors authors={pub.authors} /></div>
+    <div class="pub-venue"><i class="fa-solid fa-building-columns"></i> <em>{pub.venue}</em>{pub.status && <> <Status status={pub.status} /></>}</div>
+    <div class="pub-links">
+      {pub.abstract && <button class="btn-sm" onclick={`togglePanel(this,'abs-${uid}')`}><i class="fa-solid fa-align-left"></i> <T k="pub_abstract" /></button>}
+      {pub.bibtex && <button class="btn-sm" onclick={`togglePanel(this,'bib-${uid}')`}><i class="fa-solid fa-quote-right"></i> BibTeX</button>}
+      {pub.pdf && <a class="btn-sm" href={pub.pdf}><i class="fa-solid fa-file-pdf"></i> PDF</a>}
+      {pub.doi && <a class="btn-sm" href={`https://doi.org/${pub.doi}`}><i class="ai ai-doi"></i> DOI</a>}
+      {pub.code && <a class="btn-sm" href={pub.code}><i class="fa-brands fa-github"></i> Code</a>}
+    </div>
+    {pub.abstract && <div class="panel" id={`abs-${uid}`} set:html={markdown(pub.abstract)} />}
+    {pub.bibtex && <div class="panel" id={`bib-${uid}`}><button class="copy-btn" onclick="copyBib(this)"><i class="fa-regular fa-copy"></i> Copy</button><pre><code>{pub.bibtex}</code></pre></div>}
+  </div>
+</li>

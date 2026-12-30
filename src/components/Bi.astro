@@ -1,0 +1,20 @@
+---
+// Nội dung song ngữ. Bản tiếng Việt để trống thì hiện bản tiếng Anh.
+import { markdown, markdownInline } from '../lib/text';
+interface Props {
+  en?: string | null;
+  vi?: string | null;
+  /** block: Markdown nhiều đoạn, inline: Markdown trong một dòng */
+  md?: 'block' | 'inline';
+}
+const { md } = Astro.props;
+const en = Astro.props.en ?? '';
+const vi = Astro.props.vi || en;
+---
+{md === 'block' ? (
+  <div class="l-en" set:html={markdown(en)} /><div class="l-vi" set:html={markdown(vi)} />
+) : md === 'inline' ? (
+  <span class="l-en" set:html={markdownInline(en)} /><span class="l-vi" set:html={markdownInline(vi)} />
+) : (
+  <span class="l-en">{en}</span><span class="l-vi">{vi}</span>
+)}

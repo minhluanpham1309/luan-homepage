@@ -1,0 +1,5 @@
+---
+import { profile as p } from '../lib/data';
+import Bi from './Bi.astro';
+---
+<p class="hero-role"><Bi en={p.position} vi={p.position_vi} />{p.affiliation && <> <span class="at">@</span> {p.affiliation_url ? <a href={p.affiliation_url}><Bi en={p.affiliation} vi={p.affiliation_vi} /></a> : <Bi en={p.affiliation} vi={p.affiliation_vi} />}</>}</p>
