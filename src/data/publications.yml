@@ -39,24 +39,52 @@ publications:
   bibtex: ''
 - title: 'Transformer-Based Multi-Label Classification of User Feedback: Diagnosing Under-Annotation and Domain Shift in Multilingual Hospitality Reviews'
   authors: Phuoc Tran, Minh-Luan Pham, Ha Huynh, Thom Nguyen
-  venue: Intelligent Automation & Soft Computing (Tech Science Press)
+  venue: Intelligent Automation & Soft Computing (Tech Science Press), Online First
   venue_short: IASC
   year: 2026
   type: journal
-  status: Under review
+  status: Published
   selected: true
-  pdf: ''
-  doi: ''
+  pdf: https://www.techscience.com/iasc/online/detail/29678/TSP_IASC_94513.pdf
+  doi: 10.32604/iasc.2026.094513
   code: https://github.com/minhluanpham1309/under-annotation-absa
-  url: ''
+  url: https://www.techscience.com/iasc/online/detail/29678
   abstract: |
-    mBERT, XLM-R and the mT5-small encoder are fine-tuned for nine-aspect multi-label
-    classification of hotel and restaurant review sentences in English, Vietnamese, Chinese
-    and Japanese, and evaluated on a human-verified Vietnamese hotel-review set and three
-    SemEval test sets. The models keep precision on the target set but lose recall, and most
-    label errors are omissions, which points to under-annotation of the training data rather
-    than domain shift. Re-tuning decision thresholds on target data recovers 4–6 micro-F1 points.
-  bibtex: ''
+    Multilingual Transformer classifiers often lose accuracy when they are applied to reviews collected
+    from a new source. The loss is usually attributed to domain shift, but a denser annotation policy in
+    the new data and decision thresholds tuned on the original data can produce a similar pattern. This
+    study tests these explanations for nine-aspect multi-label classification of hospitality reviews.
+    Multilingual Bidirectional Encoder Representations from Transformers, Cross-Lingual RoBERTa, and the
+    multilingual Text-to-Text Transfer Transformer were trained on 70,913 English, Vietnamese, Chinese,
+    and Japanese review sentences and compared with a lexical support vector machine baseline over three
+    random seeds. They were evaluated on an in-domain test set, an independently collected Vietnamese
+    set of 892 human-annotated sentences, and three SemEval sets in English and Dutch. Cross-Lingual
+    RoBERTa reached an in-domain micro-F1 of 0.869 and 0.742 on the Vietnamese target set, where
+    precision stayed high (0.88) and recall fell (0.64). A review-grouped split confirmed the in-domain
+    reference point (0.876, the same as a matched random split). To separate annotation effects from
+    source effects, 500 Vietnamese source sentences were re-annotated under the target guideline with
+    double annotation and adjudication (mean Cohen’s kappa 0.946). Re-annotation raised the source label
+    cardinality from 1.18 to 1.34 and lowered Cross-Lingual RoBERTa micro-F1 on the same sentences from
+    0.884 to 0.858, which accounts for about one fifth of the gap to the target set. Within every
+    sentence-length band, the target set remained 0.09–0.14 micro-F1 lower, and its threshold-free
+    ranking scores were also lower (macro ROC-AUC 0.912 vs. 0.979). A domain classifier separated source
+    and target sentences with an area under the curve of 0.907 on lexical features and 0.961 on pre-
+    trained encoder embeddings. Re-tuning thresholds with 50–600 labelled target sentences reached about
+    0.79, whereas fine-tuning on the same sentences reached 0.80–0.86; label-free prior-shift correction
+    and domain-adaptive pre-training each added about 0.015. Source under-annotation and threshold
+    transfer are therefore real but secondary, and most of the cross-source loss reflects a change in
+    the data source itself. The diagnostic protocol used here, combining re-annotation under the target
+    policy, direct shift tests, and matched-budget adaptation baselines, can be applied before a cross-
+    source drop is attributed to any single cause.
+  bibtex: |
+    @article{tran2026underannotation,
+      title={Transformer-Based Multi-Label Classification of User Feedback: Diagnosing Under-Annotation and Domain Shift in Multilingual Hospitality Reviews},
+      author={Tran, Phuoc and Pham, Minh-Luan and Huynh, Ha and Nguyen, Thom},
+      journal={Intelligent Automation \& Soft Computing},
+      year={2026},
+      publisher={Tech Science Press},
+      doi={10.32604/iasc.2026.094513}
+    }
 - title: Developing an Automatic Question Answering System for Primary-Level Informatics Based on Transformer Models
   authors: Thom Nguyen, Minh-Luan Pham, Vy-Ha T. Huynh, Phuong Tran, Phuoc Tran
   venue: FAIR 2026

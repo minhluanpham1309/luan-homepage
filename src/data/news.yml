@@ -1,10 +1,13 @@
 news:
+- date: 2026-12-28
+  text: 'Our paper on under-annotation and domain shift in multilingual hospitality reviews is now published in **Intelligent Automation & Soft Computing** (Online First). [Read the paper](https://doi.org/10.32604/iasc.2026.094513).'
+  text_vi: 'Bài báo về under-annotation và domain shift trong phân loại đa nhãn đánh giá khách sạn, nhà hàng đa ngôn ngữ đã được xuất bản trên **Intelligent Automation & Soft Computing** (Online First). [Đọc bài báo](https://doi.org/10.32604/iasc.2026.094513).'
 - date: 2026-08-28
   text: '**ViSportSent** is now published in **IEEE Access** (vol. 14). [Read the paper](https://ieeexplore.ieee.org/document/11670317).'
   text_vi: '**ViSportSent** đã được xuất bản trên **IEEE Access** (tập 14). [Đọc bài báo](https://ieeexplore.ieee.org/document/11670317).'
 - date: 2026-12-01
-  text: Our paper on cross-dataset POI recommendation was accepted in **IJICIC**; papers in **IASC** and **IAENG IJCS** are under review.
-  text_vi: Bài báo đánh giá các mô hình gợi ý POI trên nhiều dataset được chấp nhận tại **IJICIC**; các bài ở **IASC** và **IAENG IJCS** đang được phản biện.
+  text: Our paper on cross-dataset POI recommendation was accepted in **IJICIC**; a paper in **IAENG IJCS** is under review.
+  text_vi: Bài báo đánh giá các mô hình gợi ý POI trên nhiều dataset được chấp nhận tại **IJICIC**; bài ở **IAENG IJCS** đang được phản biện.
 - date: 2026-12-10
   text: My academic homepage is online.
   text_vi: Trang cá nhân học thuật của tôi chính thức hoạt động.
